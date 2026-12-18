@@ -1,0 +1,190 @@
+MATHCENTER — KẾT QUẢ KIỂM THỬ
+Môi trường hiện tại: Windows 11 + Docker Desktop, 7 container (app, scheduler, mongo, redis, cassandra, neo4j, adapter)
+Ghi chú: số liệu bên dưới là log kiểm tra tĩnh trước Phase C (lint 27 file); bản mới nhất xem docs/TEST_REPORT.md §12 (`ALL_PHP_OK (40 files)`).
+
+1) LINT / BIÊN DỊCH
+   php 8.3-cli  database/scripts/lint.php ............ ALL_PHP_OK (27 files)
+   python ast.parse(adapter/main.py) ................. adapter main.py OK
+   php artisan view:cache ............................ Blade templates cached successfully
+   php artisan route:cache ........................... Routes cached successfully (sau đó route:clear)
+
+2) SỨC KHOẺ 4 HỆ CSDL — php artisan center:check
+   MongoDB: OK    Redis: OK    Cassandra: OK    Neo4j: OK
+   +-----------+-------------------------+----------+
+   | Hệ CSDL   | Đối tượng               | Số lượng |
+   +-----------+-------------------------+----------+
+   | MongoDB   | HocVien                 | 50       |
+   | MongoDB   | NhanSu                  | 34       |
+   | MongoDB   | KyNang                  | 4        |
+   | MongoDB   | PhongHoc                | 20       |
+   | MongoDB   | LopHoc                  | 10       |
+   | MongoDB   | DangKy                  | 115      |
+   | MongoDB   | ThanhToan               | 152      |
+   | MongoDB   | TaiKhoan                | 81       |
+   | MongoDB   | Diem                    | 65       |
+   | MongoDB   | DiemDanh                | 977      |
+   | Redis     | cache hit/miss          | 22/6     |
+   | Redis     | session đang mở         | 31       |
+   | Cassandra | diem_danh_theo_lop      | 977      |
+   | Cassandra | diem_danh_theo_hoc_vien | 977      |
+   | Cassandra | ket_qua_theo_lop        | 65       |
+   | Cassandra | ket_qua_theo_hoc_vien   | 65       |
+   | Neo4j     | node                    | 122      |
+   | Neo4j     | quan hệ                 | 235      |
+   +-----------+-------------------------+----------+
+
+3) SMOKE TEST ĐỌC — database/scripts/smoke.ps1 (đăng nhập thật, kiểm tra nội dung + mã HTTP)
+   === admin ===
+   login -> HTTP 302
+   [200] /                                     OK
+   [200] /data/HocVien                         OK
+   [200] /data/LopHoc                          OK
+   [200] /data/DangKy                          OK
+   [200] /data/NhanSu                          OK
+   [200] /data/KyNang                          OK
+   [200] /data/PhongHoc                        OK
+   [200] /data/ThanhToan                       OK
+   [200] /class/TA01                           OK
+   [200] /academic/attendance?class=TA01       OK
+   [200] /academic/grades?class=TA01           OK
+   [200] /finance                              OK
+   [200] /accounts                             OK
+   [200] /health                               OK
+   [200] /graph                                OK
+   [200] /profile                              OK
+   === GV01 ===
+   login -> HTTP 302
+   [200] /
+   [200] /academic/attendance?class=TCB01
+   [200] /academic/grades?class=TCB01
+   [200] /data/HocVien
+   [200] /class/TCB01
+   [200] /finance
+   === HV01 ===
+   login -> HTTP 302
+   [200] /
+   [200] /academic/grades
+   [200] /academic/attendance
+   [200] /finance
+   [200] /data/LopHoc
+   === Phân quyền (kỳ vọng 403) ===
+   [403] /accounts                                    (GV)
+   [403] /accounts                                    (HV)
+   [403] /health                                      (HV)
+   [403] /academic/grades?class=TA01                  (GV — lớp không phụ trách)
+
+4) SMOKE TEST GHI — database/scripts/smoke-post.ps1
+   === Admin ghi dữ liệu ===
+   [200] thêm học viên            OK   -> mã mới: HV51
+   [200] chặn SĐT sai định dạng   OK
+   [200] chặn trùng lịch phòng/GV OK
+   [200] ghi danh + tự tính học phí OK
+   [200] chặn ghi danh trùng      OK   -> phiếu cần nộp: 71
+   [200] thu học phí              OK
+   [200] chặn thu vượt công nợ    OK
+   [200] đổi trạng thái học viên  OK
+   [200] tài khoản tạo tự động    OK
+   [200] khoá tài khoản           OK
+   [200] mở khoá tài khoản        OK
+   [200] reset mật khẩu           OK
+   === Giáo viên ghi điểm danh & điểm ===
+   [200] lưu điểm danh            OK
+   [200] lưu điểm (tổng kết tự tính) OK
+   [200] chặn thiếu đầu điểm      OK
+   [403] giáo viên POST /data/HocVien OK (bị chặn)
+   Sau kiểm thử: đã xoá dữ liệu thử (học viên HV51, phiếu ghi danh, phiếu thu "Kiểm thử thu tiền"
+   + bút toán sổ quỹ đi kèm, tài khoản HV51, bản ghi SyncLog "injected failure");
+   công thức dọn ở mục 6 (script smoke-post không tự xoá).
+   -> trạng thái cuối: HocVien=50 DangKy=115 ThanhToan=152 TaiKhoan=81 GiaoDichTaiChinh=129 SyncLog=0
+
+5) KIỂM TRA CHUYÊN SÂU
+   - Đồ thị SVG vẽ phía server (không JS):
+       admin -> 1 <svg>, 60 <circle>, 177 <line>, 120 <text>
+       GV01  -> 1 <svg>, 37 <circle>,  64 <line>,  74 <text>
+       HV01  -> 1 <svg>, 36 <circle>,  56 <line>,  72 <text>
+   - Cache Redis: hit/miss tăng khi tải lại /class/{ma}; nút "Bỏ qua cache" trả dữ liệu Mongo tươi.
+   - Outbox Neo4j: chèn 1 bản ghi SyncLog "Thất bại" -> center:retry báo "Đã đồng bộ lại 1 bản ghi lỗi sang Neo4j", SyncLog còn 0.
+   - Cassandra 2 chiều: trước repair lệch 7 dòng (dữ liệu seed cũ chỉ ghi bảng theo lớp);
+     center:repair bổ sung đúng 7 dòng -> 977/977 và 65/65, không còn khoá lệch.
+   - Tính idempotent của dữ liệu mẫu: chạy lại center:demo lần 2 ->
+       115 phiếu ghi danh (0 mới), 81 tài khoản (0 mới), 152 phiếu thu (0 mới),
+       0 bản ghi điểm danh mới, 0 dòng điểm mới, Neo4j vẫn 11 batch.
+
+6) MENU SIDEBAR THEO VAI TRÒ — Admin 6 nhóm/14 mục, GiaoVien 5/12, HocVien 3/8
+   Đăng nhập thật rồi đếm trong HTML của <nav>:
+   === admin   role-card=1  groups=6  items=14  details=6  badges=3
+       badge: Học viên=50 · Học phí & công nợ=60 phiếu · Sức khỏe NoSQL=OK
+              (tài khoản bị khoá = 0 nên không hiện badge)
+       có link /accounts /health /data/ThanhToan /data/NhanSu /graph /profile
+   === GV01    role-card=1  groups=5  items=12  details=2  badges=3
+       badge: Lớp phụ trách=3 · Ghi danh lớp tôi=34 · Công nợ học viên=16 phiếu
+       KHÔNG có /accounts /health /data/ThanhToan
+   === HV01    role-card=1  groups=3  items=8   details=1  badges=2
+       badge: Lớp của tôi=2 · Học phí của tôi=0 phiếu
+       KHÔNG có /accounts /health /data/ThanhToan /data/NhanSu /data/HocVien
+   - Mục con + breadcrumb bám URL hiện tại:
+       /finance?debt=1 (HV01) -> "Phiếu chưa đóng" tô sáng, nhóm cha tự open
+       /data/DangKy   (GV01)  -> "Ghi danh lớp tôi" active trong nhóm "Lớp tôi dạy"
+   - Tiêu đề /finance theo vai trò: "Học phí & công nợ" (Admin) · "Học phí lớp tôi" (GV01)
+     · "Học phí của tôi" (HV01); breadcrumb: "Tài chính › Học phí & công nợ",
+     "Học phí › Công nợ học viên", "Học phí › Học phí của tôi".
+   - Thời gian tải /finance: admin 0,018s · GV01 0,019s · HV01 0,038s
+     (badge công nợ lấy từ Redis cache 60s, không truy vấn lại mỗi request).
+   - Quét toàn bộ href trong <nav> của 3 vai trò (đăng nhập thật rồi GET từng link):
+       admin 30 URL · GV01 15 URL · HV01 9 URL -> 54/54 trả 200, không 403/500.
+   - Lỗi phát hiện khi quét (đã sửa): /data/{c}?tt=… (mục con lọc trạng thái) trả 500 với
+     Admin vì DataController ghép '$and' chứa scope rỗng -> MongoDB báo
+     "$or/$and/$nor entries need to be full objects". Nay chỉ ghép scope khi nó khác rỗng.
+     Kiểm chứng sau sửa (Admin): /data/HocVien 50 · ?tt=Đang học 50 · ?tt=Bảo lưu 0
+     · ?tt=Đang học&lop=TA01 14 · ?q=Nguyễn&tt=Đang học 8 · /data/PhongHoc?tt=Sẵn sàng 19
+     · /data/NhanSu?tt=Đang làm việc 34 · /data/LopHoc?tt=Đang học 6 · /data/DangKy?tt=Đang học 115.
+   - Sau thay đổi: smoke.ps1 vẫn 27 trang 200 (16 admin · 6 GV · 5 HV) + 4 lượt 403;
+     smoke-post.ps1 14 thao tác ghi OK;
+     center:check 4 CSDL OK với số liệu cũ (HocVien 50, DangKy 115, ThanhToan 152,
+     TaiKhoan 81, Neo4j 122 node / 235 quan hệ — dữ liệu kiểm thử ghi đã được dọn sạch).
+   - Dọn dữ liệu kiểm thử ghi (sau khi chạy smoke-post.ps1) — chạy trong container mongo:
+       docker compose exec -T mongo mongosh "mongodb://localhost:27017/QuanLyTrungTam" --quiet
+       > db.HocVien.deleteMany({MaHV:'HV51'}); db.TaiKhoan.deleteMany({TenDangNhap:'HV51'});
+       > var p = db.ThanhToan.findOne({GhiChu:'Kiểm thử thu tiền'});
+       > db.DangKy.deleteMany({MaHV:'HV51'}); db.ThanhToan.deleteMany({_id:p._id});
+       > db.GiaoDichTaiChinh.deleteMany({NoiDung:/phiếu ' + p.Id + '/});
+       > db.SyncLog.deleteMany({ThongDiep:'injected failure'});
+
+7) GIAO DIỆN LẠI: SIDEBAR KHÔNG ICON + LOGIN 2 CỘT (màu vai trò nhạt)
+   - Bỏ 36 icon emoji khỏi Center::NAV và bỏ khoá 'icon' trong Center::menu();
+     Center::ROLE_CARD thêm 'mark' (QT/GV/HV) cho monogram thẻ vai trò.
+   - Grep emoji trong app/Services/Center.php + resources/views/*.blade.php = 0 hit;
+     grep 'nav-icon' trong resources/views + public/style.css = 0 hit.
+   - Bảng màu vai trò nhạt, chỉ dùng cho rail 2px + chữ + avatar (không tô kín hàng):
+       Admin    body.role-admin    --accent #4d7fae  --accent-ink #2f5d87
+       GiaoVien body.role-teacher  --accent #3f8073  --accent-ink #2c5f55
+       HocVien  body.role-student  --accent #9a7b40  --accent-ink #7a5f2c
+     Sidebar nền phẳng --ink #152538; nhóm cách nhau bằng border-top --ink-line;
+     mục active = rgba(255,255,255,.09) + inset 2px 0 0 var(--accent);
+     badge = rgba trung tính (.good/.warn/.bad giữ tông dịu); caret là chevron CSS 7px.
+   - /login viết lại thành 2 cột (.auth-shell 1.02fr/.98fr): trái là .auth-brand nền --ink
+     (monogram ∑, 3 nhóm chức năng Đào tạo/Học vụ/Tài chính, chip MongoDB·Redis·Cassandra·Neo4j),
+     phải là form 330px; tài khoản demo đưa vào <details class="hint">. <820px gộp 1 cột, ẩn .auth-points.
+     Giữ nguyên các ràng buộc mà smoke.ps1 kiểm tra: name="_token", name="username",
+     name="password", old('username'), autocomplete, required, autofocus.
+   - Kiểm chứng: GET /login = 200 (auth-shell=1, token=1, username=1, password=1, auth-card=0);
+     POST sai mật khẩu -> 302 rồi trang lỗi có .alert.error + value="admin" (old input);
+     GET /style.css = 200 (--ink:#152538 có, .nav-icon 0 hit, .brand.big 0 hit).
+   - Menu giữ nguyên hình dạng sau khi bỏ icon:
+       admin  groups=6 items=14 details=6 badges=3  Học viên=50 · Học phí & công nợ=60 phiếu · Sức khỏe NoSQL=OK
+       GV01   groups=5 items=12 details=2 badges=3  Lớp phụ trách=3 · Ghi danh lớp tôi=34 · Công nợ học viên=16 phiếu
+       HV01   groups=3 items=8  details=1 badges=2  Lớp của tôi=2 · Học phí của tôi=0 phiếu
+     nav-icon=0 ở cả 3 vai trò; <body class> lần lượt role-admin / role-teacher / role-student;
+     quét href trong <nav>: admin 30 + GV01 15 + HV01 9 = 54/54 trả 200 (0 lỗi 4xx/5xx).
+   - Hồi quy sau thay đổi: lint ALL_PHP_OK (27 files) · smoke.ps1 27 trang 200 (16 admin · 6 GV
+     · 5 HV) + 3 login 302 + 4 lượt 403 · smoke-post.ps1 14 thao tác ghi OK · center:check
+     4 CSDL OK, số liệu như mục 2 (HocVien 50, DangKy 115, ThanhToan 152, TaiKhoan 81,
+     Neo4j 122 node / 235 quan hệ); dữ liệu kiểm thử HV51 + phiếu thu + bút toán đã dọn
+     theo quy trình ở mục 6.
+   - CSS: .auth-brand là <aside> và .auth-panel là <main>, nên hai rule đó phải reset
+     lại position/inset/width (aside) và margin-left/min-height (main) để không dính
+     style của sidebar; .btn/.btn.ghost nay lấy var(--accent)/var(--accent-ink).
+   - Lưu ý build: Dockerfile dùng COPY (không bind-mount) nên sửa CSS/Blade phải
+     chạy lại `docker compose up -d --build app` (hoặc docker cp + php artisan view:clear).
+
+KẾT LUẬN: toàn bộ kiểm thử đạt (không có 5xx, không có trang trắng, phân quyền đúng ma trận).

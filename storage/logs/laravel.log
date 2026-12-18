@@ -1,0 +1,8 @@
+[2026-12-17 11:46:39] local.ERROR: Call to undefined function Illuminate\Support\mb_split() {"exception":"[object] (Error(code: 0): Call to undefined function Illuminate\\Support\\mb_split() at D:/NoSQL/MathCenter/vendor/laravel/framework/src/Illuminate/Support/Str.php:1728)
+[stacktrace]
+#0 D:/NoSQL/MathCenter/vendor/laravel/framework/src/Illuminate/Support/Manager.php(98): Illuminate/Support/Str::studly('array')
+#1 D:/NoSQL/MathCenter/vendor/laravel/framework/src/Illuminate/Support/Manager.php(78): Illuminate/Support/Manager->createDriver('array')
+#2 D:/NoSQL/MathCenter/vendor/laravel/framework/src/Illuminate/Support/Manager.php(186): Illuminate/Support/Manager->driver()
+#3 D:/NoSQL/MathCenter/tools/test_google.php(29): Illuminate/Support/Manager->__call('flush', Array)
+#4 {main}
+"} 

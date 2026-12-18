@@ -1,0 +1,1 @@
+<?php return ['name'=>'MathCenter','env'=>env('APP_ENV','local'),'debug'=>false,'url'=>env('APP_URL','http://localhost:8000'),'timezone'=>'Asia/Ho_Chi_Minh','locale'=>'vi','fallback_locale'=>'en','key'=>env('APP_KEY'),'cipher'=>'AES-256-CBC'];

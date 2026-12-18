@@ -1,0 +1,58 @@
+﻿LOGIN admin => status=200
+Admin dashboard                    /                                         200  OK      [role-admin]
+Admin schedule                     /academic/schedule                        200  OK      [week-day]
+Admin schedule next week           /academic/schedule?week=2026-12-20        200  OK      [class="session"]
+Admin schedule prev week           /academic/schedule?week=2026-12-06        200  OK      [week-day]
+Admin schedule bad week            /academic/schedule?week=khong-phai-ngay   200  OK      [week-day]
+Admin grades                       /academic/grades                          200  OK      [role-admin]
+Admin grades class                 /academic/grades?class=TCB01              200  OK      [academic/grades]
+Admin grades q filter              /academic/grades?class=TCB01&q=HV01       200  OK      [academic/grades]
+Admin attendance                   /academic/attendance                      200  OK      [academic/attendance]
+Admin enrollment empty             /enrollment                               200  OK      [enrollment]
+Admin enrollment search            /enrollment?q=HV01                        200  OK      [/enrollment?student=]
+Admin enrollment student           /enrollment?student=HV01                  200  OK      [name="MaLop"]
+Admin enrollment skill KN03        /enrollment?student=HV01&skill=KN03       200  OK      [TCB02]
+Admin enrollment skill KN01        /enrollment?student=HV01&skill=KN01       200  OK      [TA02]
+Admin finance                      /finance                                  200  OK      [finance/receipt]
+Admin finance debt                 /finance?debt=1                           200  OK      [finance/pay]
+Admin data listing                 /data/HocVien                             200  OK      [data/HocVien]
+BuoiHoc data read-only             /data/BuoiHoc                             200  OK      [alert ok]
+Admin class detail                 /class/TCB01                              200  OK      [TCB01]
+Admin accounts                     /accounts                                 200  OK      [accounts/toggle]
+Admin health                       /health                                   200  OK      [Nhật ký đăng nhập]
+Admin graph                        /graph                                    200  OK      [<svg]
+Admin finance receipts             /finance                                  200  OK      [/finance/receipt/]
+RECEIPT id=153
+Admin receipt print                /finance/receipt/153                      200  OK      [receipt-total]
+Admin receipt 404                  /finance/receipt/KHONGCO                  404  blocked
+Enroll duplicate (blocked)         POST /enrollment                          200  flash: ok=False error=True
+Enroll bad student (blocked)       POST /enrollment                          200  flash: ok=False error=True
+DANGKY count before=116 after=116 (must be equal)
+LOGIN GV01 => status=200
+Teacher dashboard                  /                                         200  OK      [role-teacher]
+Teacher weekly timetable           /academic/schedule                        200  OK      [week-day]
+Teacher grades                     /academic/grades                          200  OK      [role-teacher]
+Teacher attendance                 /academic/attendance                      200  OK      [academic/attendance]
+Teacher session board              /schedule                                 403  OK      (expected 403)
+Teacher finance                    /finance                                  403  OK      (expected 403)
+Teacher receipt                    /finance/receipt/153                      403  OK      (expected 403)
+Teacher PhongHoc                   /data/PhongHoc                            403  OK      (expected 403)
+Teacher NhanSu                     /data/NhanSu                              403  OK      (expected 403)
+Teacher enrollment                 /enrollment                               403  OK      (expected 403)
+Teacher tuition export             /export/tuition                           403  OK      (expected 403)
+Teacher menu cleanup               /                                         200  OK
+LOGIN HV01 => status=200
+Student dashboard                  /                                         200  OK      [role-student]
+Student schedule                   /academic/schedule                        200  OK      [week-day]
+Student grades                     /academic/grades                          200  OK      [role-student]
+Student attendance                 /academic/attendance                      200  OK      [academic/attendance]
+Student finance                    /finance                                  200  OK      [finance]
+Student receipt scoped             /finance/receipt/153                      404  blocked
+Student enrollment 403             /enrollment                               403  blocked
+Student graph other class blocked  /graph?q=TA02                             403  blocked
+Student graph self                 /graph?q=HV01                             200  OK      [<svg]
+LOGIN GV16 => status=200
+Teacher dashboard                  /                                         200  OK      [role-teacher]
+Teacher timesheet                  /timesheet                                200  OK      [timesheet]
+Teacher attendance                 /academic/attendance                      200  OK      [academic/attendance]
+Anonymous finance -> login         /finance                                  200  OK      [name="username"]

@@ -1,0 +1,33 @@
+﻿MongoDB: OK
+Redis: OK
+Cassandra: OK
+Neo4j: OK
++-----------+-------------------------+----------+
+| Hß╗ç CSDL   | ─Éß╗æi t╞░ß╗úng               | Sß╗æ l╞░ß╗úng |
++-----------+-------------------------+----------+
+| MongoDB   | HocVien                 | 50       |
+| MongoDB   | NhanSu                  | 34       |
+| MongoDB   | KyNang                  | 4        |
+| MongoDB   | PhongHoc                | 20       |
+| MongoDB   | LopHoc                  | 10       |
+| MongoDB   | BuoiHoc                 | 60       |
+| MongoDB   | DangKy                  | 115      |
+| MongoDB   | ThanhToan               | 152      |
+| MongoDB   | TaiKhoan                | 81       |
+| MongoDB   | Diem                    | 65       |
+| MongoDB   | DiemDanh                | 977      |
+| MongoDB   | LichSuLich              | 2        |
+| MongoDB   | ThongBao                | 14       |
+| MongoDB   | GiaoDichTaiChinh        | 129      |
+| MongoDB   | SyncLog                 | 0        |
+| MongoDB   | AuditLog                | 0        |
+| Redis     | cache hit/miss          | 19/14    |
+| Redis     | session ─æang mß╗ƒ         | 165      |
+| Cassandra | diem_danh_theo_lop      | 977      |
+| Cassandra | diem_danh_theo_hoc_vien | 977      |
+| Cassandra | ket_qua_theo_lop        | 65       |
+| Cassandra | ket_qua_theo_hoc_vien   | 65       |
+| Cassandra | diem_danh_theo_buoi     | 0        |
+| Neo4j     | node                    | 178      |
+| Neo4j     | quan hß╗ç                 | 472      |
++-----------+-------------------------+----------+

@@ -1,0 +1,82 @@
+﻿=== [0] baseline counts ===
+mongo baseline HocVien|DangKy|TaiKhoan|ThanhToan|GiaoDich = 50|116|81|154|131 audit=18
+=== [1] grades re-save keeps data intact (class TCB01) ===
+LOGIN admin => 200 
+PASS  roster parsed with a graded student  hv=HV15 roster=16 inputs=16
+PASS  grades POST renders roster without error flash  
+PASS  Mongo Diem mirror unchanged  before={"Diem15p1":7.6,"Diem15p2":9,"DiemCuoiKy":8.3,"DiemGiuaKy":9.2,"DiemTongKet":8.45,"XepLoai":"Giß╗Åi"} after={"Diem15p1":7.6,"Diem15p2":9,"DiemCuoiKy":8.3,"DiemGiuaKy":9.2,"DiemTongKet":8.45,"XepLoai":"Giß╗Åi"}
+=== [2] enrollment wizard: create student, enroll, verify Mongo + Neo4j ===
+PASS  create student ZZTEST without error flash  
+PASS  auto account for new student  HocVien|TaiKhoan=1|1
+KN04 expected fee|sessions = 2500000|5
+enrollable classes offered = MTBT01,MTBT02
+enroll OK -> MTBT01 (final path )
+PASS  enrollment POST succeeded  classes tried=2
+DangKy doc = 131|MTBT01|─Éang hß╗ìc|2500000
+PASS  DangKy auto fee from course price  stored=2500000 expected=2500000
+PASS  Neo4j DANG_KY edge synced  lop "MTBT01"
+neo4j HocVien count = 51
+=== [3] payment guard: overpay must be rejected, no row written ===
+PASS  overpay rejected and shows remaining debt  dangky=13 over=97000000 remaining=6.240.000
+PASS  no ThanhToan row created  before=3 after=3
+PASS  no cashbook row created  before=131 after=131
+=== [4] cleanup ZZTEST (Mongo + Neo4j) ===
+PASS  mongo restored to baseline  final=50|116|81|154|131 baseline=50|116|81|154|131
+PASS  audit log cleaned of test rows  audit=18 baseline=18
+PASS  graph has no ZZTEST node  c 0
+neo4j DANG_KY edges after cleanup = 116
+=== [5] scheduling: sessions, workload, timesheet, notifications ===
+PASS  BuoiHoc collection has sessions  sessions=62
+PASS  admin sees session board + admin actions  len=77654
+PASS  workload page has heatmap + teacher suggestions  len=96298
+PASS  timesheet page renders salary to date  len=28240
+PASS  notifications page renders  len=20597
+PASS  Neo4j BuoiHoc nodes synced  nodes=62 mongo=62
+PASS  center:plan is idempotent  ─É├ú sinh 0 buß╗òi cho 4 tuß║ºn tß╗¢i ┬╖ bß╗Å qua 60 ng├áy ─æ├ú c├│ buß╗òi +-----------------+----------+ | Trß║íng th├íi buß╗òi | Sß╗æ l╞░ß
+LOGIN GV11 => 200 
+PASS  teacher blocked from finance/session/rooms/staff/export  /data/NhanSu=403, /finance=403, /export/tuition=403, /schedule=403, /data/PhongHoc=403
+PASS  teacher weekly timetable still works  len=11760
+PASS  teacher menu hides removed sections  leaks=
+PASS  teacher cannot open workload  status=403
+LOGIN HV01 => 200 
+PASS  student cannot open timesheet  status=403
+PASS  student sees own read-only session board  len=9792
+PASS  student cannot open schedule request queue  status=403
+PASS  unknown session rejected without writes  DiemDanh=999->999
+=== [6] teacher schedule request: target accepts, admin approves, students notified ===
+PASS  schedule request fixture inserted  ok
+LOGIN GV11 => 200 
+PASS  teacher opens schedule request page  len=19301
+PASS  teacher creates substitute request  id=YC6B1E182755321
+PASS  request waits for target teacher  ok
+PASS  target teacher receives request notification  count=1
+LOGIN GV12 => 200 
+PASS  target teacher sees accept/decline actions  len=12068
+PASS  target accepts and request waits for admin  ok
+PASS  admin receives target acceptance notification  admin=NV01 count=1
+PASS  admin approval applies substitute to session  ok
+PASS  student of class receives approved schedule notification  student=HV03 count=1
+PASS  request records admin as processor  ok
+PASS  schedule request fixture cleaned up  0|0
+=== [6b] target teacher declines and admin is notified ===
+PASS  decline fixture inserted  ok
+PASS  target teacher declines request  ok
+PASS  admin receives decline notification  count=1
+PASS  declined request leaves session unchanged  ok
+PASS  decline fixture cleaned up  0|0
+=== [7] teacher shift request: admin approves and students notified ===
+PASS  shift request fixture inserted  ok
+PASS  teacher creates shift request  id=YC6B1E184739CD1 state=ok
+PASS  admin receives shift request notification  count=1
+PASS  admin approval moves session to requested slot  ok
+PASS  student receives shift approval notification  count=1
+PASS  shift request fixture cleaned up  0|0
+=== [8] student leave: start date, 1-year expiry, yearly stats ===
+PASS  leave fixture created  ok
+PASS  status change records leave start date  ok
+PASS  fresh leave is not expired by dry run  ok
+PASS  leave fixture backdated for expiry test  year=2024 date=2024-01-15
+PASS  command moves >1-year leave to Đã nghỉ  ok
+PASS  dashboard shows leave statistics by year  year=2024
+PASS  leave fixture cleaned up  0|0
+=== RESULT: ALL CHECKS PASSED ===

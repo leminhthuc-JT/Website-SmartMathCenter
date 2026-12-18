@@ -1,0 +1,60 @@
+﻿=== [0] cleanup old Phase C fixtures ===
+baseline ThongBao|AuditLog|HocVien = 116|18|50
+=== [1] security headers on anonymous HTML ===
+PASS  anonymous login 200  status=200
+PASS  header nosniff  nosniff
+PASS  header frame DENY  DENY
+PASS  header referrer policy  strict-origin-when-cross-origin
+PASS  header CSP default-src self  default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'
+PASS  header permissions policy  camera=(), microphone=(), geolocation=()
+=== [2] Phase C pages (admin) ===
+LOGIN admin => 200 /
+PASS  admin audit page 200  status=200
+PASS  compose preview page 200  status=200
+=== [3] CSV export baseline, BOM and Excel injection guard ===
+PASS  students CSV content type  status=200 type=text/csv; charset=UTF-8
+PASS  students CSV no-store  no-cache, no-store, private
+PASS  students CSV UTF-8 BOM  bytes=7033
+PASS  students CSV has rows  rows=50
+PASS  CSV formula is prefixed  found=True
+=== [4] CSV filters: students, enrollments, tuition ===
+PASS  students CSV class filter  rows=16 expected=16
+PASS  students CSV status filter  rows=49 expected=49
+PASS  students CSV search filter  rows=1
+PASS  enrollments CSV search filter  rows=2 expected=2
+PASS  tuition CSV search filter  rows=3 expected=3
+PASS  tuition CSV debt filter  rows=1 of=3
+=== [5] role scopes on CSV ===
+LOGIN GV01 => 200 /
+PASS  teacher class CSV scoped  rows=3 expected=3
+PASS  teacher audit page 403  status=403
+PASS  teacher compose 403  status=403
+PASS  teacher audit CSV 403  status=403
+LOGIN HV01 => 200 /
+PASS  student student CSV scoped  rows=1
+PASS  student tuition CSV scoped  rows=2 expected=2
+PASS  student audit CSV 403  status=403
+=== [6] email notification (log mailer) + audit trail ===
+PASS  send with email redirects inbox  status=200 path=/notifications
+PASS  notification written for recipient  ThongBao=1
+PASS  audit records in-app+email  audit=in-app+email|1|0|1
+PASS  log mailer wrote message  files=1
+PASS  recipient inbox shows title  status=200
+PASS  recipient sidebar badge/link  status=200
+=== [7] audit CSV filters ===
+PASS  audit CSV search filter  rows=1
+PASS  audit CSV date filter  rows=0
+PASS  audit CSV collection filter  rows=1
+=== [8] retention command and scheduler ===
+PASS  prune guards short retention  exit=1
+PASS  prune dry-run succeeds  exit=0
+PASS  old notification fixture inserted  rows=1
+PASS  prune deletes old read notification  exit=0 left=0
+PASS  center:index idempotent  exit=0
+PASS  scheduler lists prune + index  len=256
+PASS  scheduler container running  id=fdd86abadf0052b6185cddf0e54b3fa268f23064985807db5027572c84d5ba14
+PASS  retention config loaded  len=332
+=== [9] cleanup and result ===
+PASS  test fixtures removed  left=0|0|0|0
+final ThongBao|AuditLog|HocVien = 116|18|50 (baseline 116|18|50)
+=== RESULT: ALL PASS

@@ -1,0 +1,1 @@
+<?php return ['driver'=>'redis','connection'=>'default','lifetime'=>4320,'expire_on_close'=>false,'encrypt'=>true,'cookie'=>'mathcenter_session','path'=>'/','http_only'=>true,'same_site'=>'lax','lottery'=>[2,100]];

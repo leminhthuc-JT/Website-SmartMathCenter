@@ -1,0 +1,25 @@
+﻿=== SMOKE4 — học viên tự đăng ký khoá học & duyệt xếp lớp ===
+fixture-ready
+PASS  Admin xem danh mục khoá (lọc KN99)             code=200
+PASS  Admin thấy hàng đợi đơn đăng ký                code=200
+PASS  Ghi danh cả nhóm vào lớp LH99                  Đã xếp 1/1 đơn vào lớp LH99.
+PASS  Đơn DKKHT99 → Đã xếp lớp LH99                  status=ok
+PASS  Phiếu ghi danh tự tính học phí 400000          HocPhiLop=400000
+PASS  Gửi lịch khai giảng lớp LH99                   Đã gửi lịch học lớp LH99 cho 1 học viên.
+PASS  HV49 nhận thông báo lịch khai giảng            code=200
+PASS  HV49 thấy lớp LH99 trong đơn của tôi           code=200
+PASS  Từ chối đơn DKKHT98 kèm lý do                  Đã từ chối đơn DKKHT98 và thông báo cho học viên.
+PASS  Đơn DKKHT98 → Từ chối + phản hồi               status=ok
+PASS  HV48 nhận thông báo bị từ chối                 code=200
+PASS  Trang tình trạng có bảng đơn đăng ký           code=200
+PASS  Dashboard admin có thẻ đơn chờ                 code=200
+PASS  Tạo lớp điền sẵn khoá KN99                     code=200
+PASS  Học viên bị chặn trang duyệt đơn               code=403
+PASS  Học viên bị chặn xếp lớp (403)                 code=403
+PASS  Giáo viên không tự đăng ký khoá (403)          code=403
+PASS  Giáo viên không vào trang duyệt (403)          code=403
+--- Dọn fixture ---
+DangKy=116
+DKKH=7
+PASS  Fixture đã được dọn sạch                       KN99=0 LH99=0 testReg=0
+=== RESULT: ALL PASS ===

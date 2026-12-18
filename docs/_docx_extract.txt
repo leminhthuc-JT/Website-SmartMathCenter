@@ -1,0 +1,979 @@
+BỘ CÔNG THƯƠNG
+TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP. HỒ CHÍ MINH
+KHOA CÔNG NGHỆ THÔNG TIN
+ĐỒ ÁN DỮ LIỆU NOSQL
+ĐỀ TÀI:
+WEBSITE QUẢN LÝ TRUNG TÂM TOÁN HỌC VỚI 4 LOẠI DỮ LIỆU NOSQL
+SINH VIÊN THỰC HIỆN: Nhóm 12
+2001230964	Lê Minh Thức
+2001230281	Võ Đức Thế Huân
+2001231006	Trần Diệp Minh Trung
+TP. Hồ Chí Minh, tháng 10/2026
+BỘ CÔNG THƯƠNG
+TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP. HỒ CHÍ MINH
+KHOA CÔNG NGHỆ THÔNG TIN
+ĐỒ ÁN DỮ LIỆU NOSQL
+ĐỀ TÀI:
+WEBSITE QUẢN LÝ TRUNG TÂM TOÁN HỌC VỚI 4 LOẠI DỮ LIỆU NOSQL
+GIÁO VIÊN HƯỚNG DẪN:
+Th.S Ngô Minh Anh Thư
+SINH VIÊN THỰC HIỆN: Nhóm 12
+2001230964	Lê Minh Thức
+2001230281	Võ Đức Thế Huân
+2001231006	Trần Diệp Minh Trung
+TP. Hồ Chí Minh, tháng 10/2026
+# MỤC LỤC
+# DANH MỤC KÝ HIỆU VÀ CHỮ VIẾT TẮT
+# DANH MỤC HÌNH ẢNH
+# DANH MỤC BẢNG BIỂU
+# PHẦN MỞ ĐẦU
+Trong bối cảnh công nghệ thông tin ngày càng phát triển, việc ứng dụng công nghệ vào công tác quản lý và vận hành các cơ sở giáo dục đang trở thành một xu hướng tất yếu. Đặc biệt, đối với các trung tâm đào tạo ngoài giờ, việc quản lý thông tin học viên, giáo viên, lớp học, lịch học, kết quả học tập và học phí đòi hỏi sự phối hợp chặt chẽ giữa nhiều hoạt động nghiệp vụ. Nếu các công việc này được thực hiện thủ công hoặc thông qua nhiều công cụ riêng lẻ, trung tâm có thể gặp khó khăn trong việc cập nhật thông tin, theo dõi tình hình học tập, sắp xếp lịch học và tổng hợp dữ liệu quản lý. Xuất phát từ nhu cầu thực tiễn đó, nhóm chúng em lựa chọn đề tài “Website quản lý trung tâm Toán học với 4 loại dữ liệu NoSQL” trong khuôn khổ môn học Đồ án Dữ liệu NoSQL. Đề tài hướng đến việc xây dựng một website hỗ trợ quản lý các hoạt động cơ bản của trung tâm Toán học, bao gồm quản lý học viên, giáo viên, khóa học, lớp học, lịch học, kết quả học tập và các thông tin liên quan. Hệ thống được định hướng nhằm hỗ trợ ban quản lý và nhân viên thực hiện các nghiệp vụ thuận tiện hơn, đồng thời tạo điều kiện để học viên hoặc phụ huynh tra cứu những thông tin cần thiết theo phạm vi chức năng được triển khai.
+Điểm trọng tâm của đề tài là tìm hiểu và vận dụng bốn mô hình dữ liệu NoSQL gồm Document, Key-Value, Wide-Column và Graph vào quá trình tổ chức và quản lý dữ liệu của hệ thống. Mỗi mô hình có những đặc điểm riêng về cấu trúc lưu trữ, khả năng truy xuất và cách biểu diễn dữ liệu. Việc kết hợp bốn mô hình dữ liệu này giúp nhóm tìm hiểu cách lựa chọn phương pháp lưu trữ phù hợp với từng loại dữ liệu và nghiệp vụ, qua đó làm rõ khả năng ứng dụng của các công nghệ NoSQL trong việc xây dựng hệ thống quản lý giáo dục. Cách tổ chức dữ liệu cụ thể sẽ được xác định dựa trên yêu cầu chức năng và phạm vi triển khai của website.
+Thông qua quá trình thực hiện đề tài, nhóm mong muốn củng cố kiến thức lý thuyết về cơ sở dữ liệu NoSQL, nâng cao kỹ năng phân tích yêu cầu, thiết kế hệ thống, tổ chức dữ liệu và xây dựng ứng dụng web. Bên cạnh đó, đề tài tạo cơ hội để nhóm thực hành việc phối hợp nhiều mô hình dữ liệu trong cùng một hệ thống, tìm hiểu ưu điểm và hạn chế của từng mô hình, đồng thời đánh giá mức độ phù hợp của chúng đối với các nghiệp vụ quản lý trung tâm Toán học. Mặc dù phạm vi triển khai còn giới hạn bởi thời gian và nguồn lực thực hiện, nhóm kỳ vọng sản phẩm sẽ đáp ứng được các yêu cầu cơ bản đã đề ra, góp phần minh họa khả năng vận dụng bốn mô hình dữ liệu NoSQL vào một bài toán quản lý thực tế và tạo cơ sở cho việc phát triển, hoàn thiện hệ thống trong tương lai.
+# CHƯƠNG 1: TỔNG QUAN
+Trong bối cảnh công nghệ số ngày càng phát triển, việc ứng dụng công nghệ thông tin vào công tác quản lý và vận hành các cơ sở giáo dục đang trở thành xu hướng phổ biến. Đối với các trung tâm Toán học, hoạt động quản lý không chỉ bao gồm việc tổ chức khóa học, lớp học và lịch giảng dạy mà còn liên quan đến quản lý thông tin học viên, giáo viên, kết quả học tập, điểm danh và học phí. Điều này đặt ra yêu cầu về một hệ thống quản lý có khả năng tổ chức dữ liệu hiệu quả, hỗ trợ tra cứu thông tin thuận tiện và nâng cao hiệu quả vận hành của trung tâm. Xuất phát từ nhu cầu thực tiễn đó, nhóm lựa chọn đề tài “Website quản lý trung tâm Toán học với 4 loại dữ liệu NoSQL” nhằm xây dựng một hệ thống website hỗ trợ quản lý các nghiệp vụ cơ bản của trung tâm Toán học, đồng thời vận dụng các mô hình dữ liệu NoSQL vào quá trình tổ chức và khai thác dữ liệu.
+## 1.1. Lý do chọn đề tài
+Tính cấp thiết của đề tài: Hoạt động quản lý tại trung tâm Toán học liên quan đến nhiều nhóm thông tin như học viên, giáo viên, khóa học, lớp học, lịch học, kết quả học tập và học phí. Nếu các thông tin này không được tổ chức và quản lý hợp lý, quá trình cập nhật, tra cứu và theo dõi tình hình học tập có thể gặp nhiều khó khăn. Vì vậy, việc xây dựng một website quản lý trung tâm Toán học là cần thiết nhằm hỗ trợ tập trung hóa thông tin, đơn giản hóa các thao tác quản lý và nâng cao hiệu quả phối hợp giữa các bộ phận trong trung tâm.
+Tính khả thi: Đề tài tạo điều kiện để nhóm vận dụng kiến thức đã học về cơ sở dữ liệu NoSQL thông qua việc tìm hiểu và triển khai bốn mô hình dữ liệu gồm Document, Key-Value, Wide-Column và Graph. Mỗi mô hình được xem xét áp dụng cho những nhóm dữ liệu và nghiệp vụ phù hợp với đặc điểm lưu trữ, phương thức truy xuất và yêu cầu khai thác. Qua đó, nhóm có thể tìm hiểu cách tổ chức dữ liệu trong môi trường NoSQL, thực hiện các thao tác thêm, đọc, cập nhật và xóa dữ liệu, đồng thời làm rõ vai trò của việc lựa chọn mô hình dữ liệu phù hợp trong quá trình phát triển hệ thống.
+Tính ứng dụng thực tiễn: Hệ thống hướng đến việc hỗ trợ quản lý thông tin học viên, giáo viên, khóa học, lớp học, lịch học và kết quả học tập theo phạm vi chức năng được triển khai. Website cũng có thể hỗ trợ các nghiệp vụ liên quan đến điểm danh, học phí và tra cứu thông tin nhằm giúp nhân viên quản lý dữ liệu thuận tiện hơn, đồng thời tạo điều kiện để học viên hoặc phụ huynh tiếp cận các thông tin cần thiết. Qua đó, đề tài góp phần mô phỏng quá trình ứng dụng công nghệ thông tin vào hoạt động quản lý và vận hành một trung tâm Toán học.
+## 1.2. Kế hoạch dự án và qui trình phát triển
+### 1.2.1. Về phạm vi và mục tiêu đề tài
+Phạm vi đề tài: Nhóm tập trung xây dựng website quản lý trung tâm Toán học với các chức năng chính như xác thực tài khoản, quản lý thông tin học viên, giáo viên, khóa học, lớp học, lịch học và kết quả học tập. Bên cạnh đó, hệ thống hướng đến việc hỗ trợ các nghiệp vụ liên quan đến điểm danh, quản lý học phí và tra cứu thông tin theo vai trò người dùng, tùy thuộc vào phạm vi triển khai thực tế. Dữ liệu của hệ thống được tổ chức theo bốn mô hình NoSQL gồm Document, Key-Value, Wide-Column và Graph. Trong đó mỗi mô hình đảm nhiệm việc lưu trữ hoặc khai thác những nhóm dữ liệu phù hợp với đặc điểm của mô hình đó.
+Mục tiêu đề tài: Mục tiêu chính là xây dựng một website có khả năng hỗ trợ các nghiệp vụ quản lý cơ bản của trung tâm Toán học, đồng thời thể hiện cách vận dụng bốn mô hình dữ liệu NoSQL vào việc tổ chức và xử lý dữ liệu cho từng nhóm chức năng cụ thể. Thông qua quá trình triển khai, nhóm hướng đến việc thiết kế cấu trúc dữ liệu phù hợp, thực hiện các thao tác thêm, đọc, cập nhật và xóa dữ liệu, cũng như xây dựng các chức năng tra cứu và khai thác thông tin phục vụ nhu cầu quản lý của trung tâm.
+Ngoài ra, đề tài còn giúp nhóm củng cố kiến thức về phân tích và thiết kế hệ thống, rèn luyện kỹ năng lập trình web, tổ chức dữ liệu và phối hợp làm việc nhóm. Nhóm cũng hướng đến việc tìm hiểu ưu điểm, hạn chế và phạm vi ứng dụng của từng mô hình NoSQL trong một hệ thống có nhiều nhóm dữ liệu và mối quan hệ nghiệp vụ khác nhau. Hệ thống được xây dựng theo hướng có cấu trúc rõ ràng, thuận tiện cho việc kiểm thử, bảo trì và xem xét mở rộng các chức năng trong tương lai.
+### 1.2.2. Mô hình áp dụng
+Nhóm áp dụng mô hình Agile để phát triển hệ thống. Đây là mô hình phát triển phần mềm linh hoạt và được sử dụng phổ biến trong thực tế. Agile cho phép nhóm chia nhỏ công việc thành nhiều giai đoạn khác nhau để dễ dàng quản lý tiến độ và xử lý thay đổi trong quá trình phát triển.
+Trong quá trình thực hiện, nhóm tiến hành họp và cập nhật tiến độ thường xuyên nhằm kiểm tra chất lượng công việc và kịp thời điều chỉnh các yêu cầu phát sinh. Việc áp dụng Agile giúp tăng khả năng phối hợp giữa các thành viên, cải thiện hiệu quả làm việc nhóm và đảm bảo hệ thống được phát triển đúng tiến độ, tăng hiệu quả làm việc nhóm và đảm bảo hệ thống được phát triển đúng tiến độ.
+### 1.2.3. Giai đoạn phát triển
+Giai đoạn 1: Phân tích hệ thống
+Trong giai đoạn này, nhóm tiến hành khảo sát nghiệp vụ và thu thập yêu cầu từ người dùng nhằm xác định các chức năng cần thiết cho hệ thống. Sau đó, nhóm thực hiện phân tích yêu cầu chức năng và phi chức năng để xây dựng định hướng phát triển phần mềm phù hợp.
+Bên cạnh đó, nhóm tiến hành xây dựng và đặc tả các qui trình nghiệp vụ. Từ đó mô hình hóa các nghiệp vụ đó bằng các sơ đồ BPM và hình thành mô hình dữ liệu ở mức quan niệm CDM.
+Sau khi đã phân tích và hiểu được nghiệp vụ bài toán nhóm đã sử dụng các mô hình như: Use case, Activity diagram, Sequence diagram, State machine, Data flow diagram,.. Để thực hiện mô hình hóa chức năng hệ thống và làm tiền đề cho các bước phát triển về sau.
+Giai đoạn 2: Thiết kế hệ thống
+Sau khi hoàn thành quá trình phân tích, tiếp theo nhóm tiến hành thiết kế hệ thống. Giai đoạn này bao gồm xây dựng cấu trúc hệ thống, thiết kế cơ sở dữ liệu, xây dựng Class Diagram và thiết kế giao diện người dùng.Bên cạnh đó, nhóm cũng tiến hành xác định mối liên kết giữa các chức năng, xây dựng luồng xử lý dữ liệu và chuẩn hóa giao diện nhằm đảm bảo tính đồng bộ và dễ sử dụng cho người dùng.
+Giai đoạn 3: Xây dựng và kiểm thử hệ thống
+Đây là giai đoạn chính của quá trình phát triển phần mềm. Nhóm tiến hành xây dựng các chức năng của hệ thống dựa trên thiết kế đã hoàn thiện trước đó. Đồng thời, hệ thống được kết nối với cơ sở dữ liệu để thực hiện các thao tác lưu trữ và xử lý dữ liệu.
+Sau khi hoàn thành chức năng, nhóm thực hiện kiểm thử hệ thống nhằm phát hiện lỗi và tối ưu hiệu năng hoạt động. Các lỗi phát sinh trong quá trình kiểm thử sẽ được sửa chữa và cải tiến để đảm bảo hệ thống hoạt động ổn định.
+### 1.2.4. Công nghệ
+Trong quá trình phát triển website quản lý trung tâm Toán học, nhóm sử dụng PHP làm ngôn ngữ lập trình chính để xây dựng các chức năng và xử lý nghiệp vụ của hệ thống. Bên cạnh đó, dự án ứng dụng bốn hệ quản trị cơ sở dữ liệu NoSQL gồm MongoDB, Cassandra, Neo4j và Redis nhằm lưu trữ, quản lý và khai thác dữ liệu theo các mô hình khác nhau. Mỗi hệ quản trị cơ sở dữ liệu được lựa chọn dựa trên đặc điểm dữ liệu và yêu cầu xử lý của từng nhóm chức năng trong website.
+PHP: Là ngôn ngữ lập trình phía máy chủ, được sử dụng để xây dựng logic xử lý nghiệp vụ, tiếp nhận yêu cầu từ người dùng, kiểm tra dữ liệu đầu vào và kết nối với các hệ quản trị cơ sở dữ liệu của hệ thống.
+MongoDB: Sử dụng mô hình dữ liệu Document để lưu trữ thông tin học viên, giáo viên, khóa học, lớp học và các thông tin liên quan. Cấu trúc tài liệu linh hoạt của MongoDB hỗ trợ tổ chức dữ liệu dưới dạng các tài liệu BSON, thuận tiện cho việc lưu trữ, truy xuất và cập nhật thông tin theo nhu cầu của hệ thống.
+Cassandra: Sử dụng mô hình Wide-Column để lưu trữ và truy vấn các dữ liệu có cấu trúc phù hợp với cách tổ chức theo bảng và khóa truy vấn, chẳng hạn như lịch sử điểm danh, kết quả học tập hoặc lịch sử điểm số của học viên. Việc thiết kế bảng được thực hiện dựa trên các truy vấn nghiệp vụ cần hỗ trợ nhằm nâng cao hiệu quả truy xuất dữ liệu.
+Neo4j: Sử dụng mô hình Graph để biểu diễn các mối quan hệ giữa học viên, giáo viên, lớp học và khóa học. Chẳng hạn, hệ thống có thể biểu diễn mối quan hệ giữa học viên với lớp học đang tham gia, giáo viên với lớp học được phân công và lớp học với khóa học tương ứng. Mô hình Graph hỗ trợ khai thác các mối quan hệ giữa các đối tượng trong hệ thống một cách trực quan.
+Redis: Sử dụng mô hình Key-Value để lưu trữ các dữ liệu cần truy xuất nhanh, chẳng hạn như thông tin phiên đăng nhập, trạng thái đăng nhập hoặc dữ liệu tạm thời phục vụ quá trình sử dụng website. Việc sử dụng Redis giúp giảm nhu cầu truy xuất lặp lại đến cơ sở dữ liệu chính đối với những dữ liệu phù hợp.
+Docker: Hỗ trợ triển khai và chạy các dịch vụ trong môi trường container, giúp đơn giản hóa quá trình cấu hình, khởi chạy và quản lý môi trường phát triển. Trong phạm vi dự án, Docker được sử dụng để triển khai Redis nếu nhóm lựa chọn phương thức cài đặt này.
+TablePlus: Là công cụ hỗ trợ kết nối, quản lý và thao tác với cơ sở dữ liệu trong quá trình phát triển dự án, đặc biệt đối với Cassandra nếu phiên bản và cấu hình sử dụng đáp ứng yêu cầu kết nối.
+Việc kết hợp các công nghệ trên giúp nhóm vận dụng kiến thức về bốn mô hình dữ liệu NoSQL vào một hệ thống quản lý trung tâm Toán học cụ thể. Mỗi mô hình đảm nhiệm một vai trò nhất định trong việc lưu trữ hoặc khai thác dữ liệu, góp phần làm rõ sự khác biệt giữa các phương pháp tổ chức dữ liệu và khả năng ứng dụng của chúng trong quá trình phát triển website.
+### 1.2.5. Kế hoạch kiểm thử
+Kiểm thử là một bước quan trọng trong quá trình phát triển hệ thống, nhằm đánh giá mức độ đáp ứng yêu cầu, phát hiện lỗi và xác minh tính chính xác của các chức năng. Đối với đề tài website quản lý trung tâm Toán học với bốn mô hình dữ liệu NoSQL, nhóm định hướng kiểm thử theo các nội dung sau:
+Kiểm thử chức năng
+Nhóm tiến hành kiểm tra các chức năng chính của hệ thống, bao gồm xác thực tài khoản, quản lý học viên, quản lý giáo viên, quản lý khóa học, quản lý lớp học, quản lý lịch học và tra cứu kết quả học tập theo phạm vi triển khai. Nếu hệ thống có các chức năng điểm danh và quản lý học phí, nhóm cũng tiến hành kiểm tra việc ghi nhận, cập nhật và tra cứu những thông tin này.
+Các trường hợp kiểm thử tập trung vào việc xác định chức năng có hoạt động đúng với yêu cầu hay không, dữ liệu đầu vào có được kiểm tra phù hợp và kết quả trả về có chính xác hay không. Bên cạnh đó, nhóm kiểm tra các thao tác thêm, đọc, cập nhật và xóa dữ liệu trên những hệ quản trị cơ sở dữ liệu tương ứng, nhằm xác nhận dữ liệu được lưu trữ, truy xuất và cập nhật đúng theo cấu trúc đã thiết kế.
+Đối với việc kết hợp nhiều mô hình NoSQL, nhóm kiểm tra khả năng phối hợp giữa các thành phần dữ liệu trong những nghiệp vụ liên quan. Chẳng hạn, khi cập nhật thông tin lớp học, hệ thống cần bảo đảm thông tin được hiển thị và khai thác phù hợp với các chức năng liên quan; khi truy vấn mối quan hệ giữa học viên, lớp học và giáo viên, kết quả trả về từ Neo4j cần phù hợp với dữ liệu quan hệ đã được thiết lập.
+Kiểm thử giao diện
+Kiểm thử giao diện nhằm đánh giá khả năng hiển thị và mức độ thuận tiện khi người dùng thao tác trên website. Nhóm tập trung kiểm tra bố cục các trang, cách trình bày thông tin học viên, giáo viên, khóa học và lớp học, các thành phần điều khiển, biểu mẫu nhập liệu cũng như khả năng chuyển đổi giữa các màn hình chức năng.
+Ngoài ra, nhóm xem xét tính nhất quán trong thiết kế giao diện, khả năng hiển thị thông báo khi thao tác thành công hoặc xảy ra lỗi và mức độ dễ hiểu của các chức năng đối với từng nhóm người dùng. Các biểu mẫu cũng cần được kiểm tra để bảo đảm dữ liệu nhập vào được trình bày rõ ràng, những trường bắt buộc được xác định phù hợp và các thông báo lỗi hỗ trợ người dùng điều chỉnh thông tin khi cần thiết.
+Kiểm thử hiệu năng
+Kiểm thử hiệu năng hướng đến việc đánh giá thời gian phản hồi và khả năng xử lý của hệ thống đối với các thao tác thường xuyên như tìm kiếm học viên, truy xuất thông tin khóa học, xem danh sách lớp học, tra cứu kết quả học tập và lấy thông tin phiên đăng nhập. Nhóm có thể ghi nhận thời gian thực hiện các thao tác trong những điều kiện kiểm thử xác định để đánh giá khả năng phản hồi của hệ thống.
+Bên cạnh đó, nếu điều kiện triển khai cho phép, nhóm tiến hành kiểm tra hệ thống khi thực hiện nhiều thao tác liên tiếp hoặc khi có nhiều yêu cầu truy cập đồng thời. Quá trình kiểm thử có thể tập trung vào thời gian truy vấn dữ liệu, khả năng xử lý yêu cầu và mức độ ổn định của các dịch vụ cơ sở dữ liệu.
+Đối với bốn mô hình dữ liệu NoSQL, nhóm có thể đánh giá thời gian thực hiện một số truy vấn tiêu biểu theo từng nghiệp vụ. Tuy nhiên, việc so sánh hiệu năng giữa các hệ quản trị cơ sở dữ liệu cần được thực hiện trong điều kiện dữ liệu, môi trường và yêu cầu truy vấn phù hợp; không nên kết luận mô hình nào nhanh hơn chỉ dựa trên những phép đo không tương đương.
+Thông qua quá trình kiểm thử, nhóm có thể đánh giá mức độ đáp ứng yêu cầu của website, phát hiện những vấn đề liên quan đến chức năng, giao diện và khả năng xử lý dữ liệu, từ đó điều chỉnh hệ thống để nâng cao tính ổn định và khả năng sử dụng trong phạm vi đề tài.
+# CHƯƠNG 2: KHẢO SÁT HIỆN TRẠNG VÀ PHÂN TÍCH ĐỀ TÀI
+## 2.1. Khảo sát hiện trạng
+Để có cơ sở xây dựng website quản lý trung tâm Toán học, nhóm tiến hành tìm hiểu đặc điểm hoạt động của các trung tâm đào tạo Toán học, tham khảo các tài liệu liên quan đến giáo dục và phân tích chức năng của những website quản lý trung tâm giáo dục hiện nay. Nội dung tìm hiểu tập trung vào nhu cầu quản lý học viên, giáo viên, khóa học, lớp học, lịch học, kết quả học tập và học phí. Qua đó, nhóm xác định những nghiệp vụ cần thiết nhằm xây dựng một hệ thống hỗ trợ công tác quản lý, tra cứu thông tin và theo dõi quá trình học tập một cách thuận tiện.
+Đối tượng tìm hiểu:
+Hoạt động tổ chức và quản lý tại các trung tâm Toán học, bao gồm quản lý khóa học, lớp học, lịch giảng dạy và kết quả học tập.
+Nhu cầu của học viên, phụ huynh, giáo viên và nhân viên quản lý trong quá trình đăng ký khóa học, theo dõi lịch học, cập nhật kết quả và tra cứu thông tin.
+Các website quản lý trung tâm giáo dục và nền tảng hỗ trợ học tập, đặc biệt là những chức năng liên quan đến quản lý học viên, giáo viên, lớp học, điểm danh và kết quả học tập.
+Phương pháp tìm hiểu:
+Tham khảo các tài liệu, báo cáo và thông tin công bố liên quan đến hoạt động giáo dục, xu hướng ứng dụng công nghệ thông tin trong quản lý cơ sở giáo dục và chuyển đổi số trong lĩnh vực giáo dục.
+Phân tích các chức năng phổ biến trên website quản lý trung tâm giáo dục, từ đó xác định những nghiệp vụ phù hợp với mục tiêu và phạm vi triển khai của dự án.
+Tổng hợp nhu cầu quản lý và sử dụng hệ thống từ các nhóm người dùng để làm cơ sở xác định yêu cầu chức năng, thiết kế giao diện và tổ chức dữ liệu cho website.
+Kết quả tìm hiểu:
+Qua quá trình tìm hiểu, nhóm nhận thấy việc ứng dụng công nghệ thông tin vào quản lý trung tâm Toán học có thể hỗ trợ tập trung hóa thông tin, giảm các thao tác quản lý thủ công và tạo điều kiện thuận lợi cho việc tra cứu dữ liệu. Các nghiệp vụ như quản lý hồ sơ học viên, phân công giáo viên, tổ chức lớp học, sắp xếp lịch học và theo dõi kết quả học tập có mối liên hệ chặt chẽ với nhau, đòi hỏi hệ thống phải có khả năng lưu trữ và khai thác dữ liệu phù hợp.
+Bên cạnh đó, việc tham khảo các website quản lý giáo dục giúp nhóm xác định những chức năng thường gặp, chẳng hạn như quản lý tài khoản, quản lý khóa học, quản lý lớp học, theo dõi lịch học và tra cứu thông tin học tập. Đây là cơ sở để lựa chọn các chức năng phù hợp với phạm vi đồ án và định hướng triển khai website quản lý trung tâm Toán học.
+Hình  1:  Ứng dụng công nghệ thông tin trong quản lý giáo dục
+Hình  2: Nghiệp vụ quản lý học viên, lớp học và kết quả học tập
+Hình  3: Website quản lý trung tâm giáo dục
+Từ phía trung tâm: Hoạt động quản lý trung tâm Toán học liên quan đến nhiều nhóm dữ liệu như học viên, giáo viên, khóa học, lớp học, lịch học, kết quả học tập và học phí. Nếu các thông tin này không được tổ chức hợp lý, quá trình cập nhật, tra cứu và theo dõi tình hình hoạt động có thể mất nhiều thời gian. Vì vậy, hệ thống cần hỗ trợ quản lý tập trung các thông tin cần thiết, tạo điều kiện thuận lợi cho việc theo dõi lớp học, quản lý lịch giảng dạy và khai thác dữ liệu phục vụ công tác quản lý.
+Từ phía học viên và phụ huynh: Người học và phụ huynh có nhu cầu tiếp cận những thông tin cần thiết như khóa học, lịch học, lớp học và kết quả học tập theo quyền truy cập được cấp. Việc cung cấp giao diện tra cứu rõ ràng, dễ sử dụng giúp người dùng thuận tiện hơn trong quá trình theo dõi thông tin và phối hợp với trung tâm. Đối với giáo viên, hệ thống cần hỗ trợ tra cứu lớp học được phân công và cập nhật các thông tin học tập thuộc phạm vi trách nhiệm.
+Từ những thông tin thu thập và phân tích được, nhóm xác định các chức năng chính cần có của hệ thống, bao gồm quản lý tài khoản, học viên, giáo viên, khóa học, lớp học, lịch học và kết quả học tập. Tùy theo phạm vi triển khai, hệ thống có thể bổ sung các chức năng điểm danh và quản lý học phí. Đây là cơ sở để nhóm tiếp tục phân tích yêu cầu, thiết kế chức năng và tổ chức dữ liệu cho website quản lý trung tâm Toán học.
+Trong phạm vi đề tài, nhóm sử dụng bốn mô hình dữ liệu NoSQL gồm Document, Key-Value, Wide-Column và Graph để tổ chức dữ liệu theo đặc điểm của từng nghiệp vụ. Cụ thể, MongoDB có thể được sử dụng để lưu trữ thông tin dưới dạng tài liệu, Redis hỗ trợ lưu trữ dữ liệu dạng khóa - giá trị cần truy xuất nhanh, Cassandra phục vụ các nhóm dữ liệu được thiết kế theo mô hình Wide-Column và Neo4j biểu diễn các mối quan hệ giữa học viên, giáo viên, lớp học và khóa học. Việc lựa chọn các mô hình này hướng đến mục tiêu vận dụng kiến thức đã học vào một hệ thống thực tế, đồng thời làm rõ sự phù hợp giữa phương pháp tổ chức dữ liệu và nhu cầu lưu trữ, truy xuất của từng nghiệp vụ.
+## 2.2. Mục tiêu và yêu cầu đề tài
+Đề tài hướng đến xây dựng website quản lý trung tâm Toán học, hỗ trợ các hoạt động quản lý học viên, giáo viên, khóa học, lớp học, lịch học và kết quả học tập. Hệ thống được phát triển bằng ngôn ngữ PHP và kết hợp bốn mô hình cơ sở dữ liệu NoSQL gồm Document, Key-Value, Wide-Column và Graph nhằm khai thác ưu điểm của từng mô hình trong việc lưu trữ, tổ chức và truy xuất dữ liệu.
+Các mục tiêu cụ thể bao gồm:
+Xây dựng giao diện website thân thiện, giúp người dùng dễ dàng tra cứu thông tin khóa học, lớp học, lịch học và các thông tin liên quan đến hoạt động đào tạo của trung tâm.
+Cung cấp chức năng quản lý thông tin học viên, giáo viên, khóa học và lớp học.
+Hỗ trợ quản lý lịch học, phân công giáo viên, theo dõi quá trình học tập và cập nhật kết quả học tập của học viên.
+Hỗ trợ giáo viên theo dõi các lớp được phân công và cập nhật thông tin học tập theo quyền được cấp.
+Xây dựng chức năng quản trị để quản lý dữ liệu, tài khoản người dùng và các hoạt động chính của trung tâm.
+Vận dụng bốn mô hình cơ sở dữ liệu NoSQL vào các nhóm dữ liệu phù hợp, qua đó tìm hiểu khả năng tổ chức, lưu trữ và khai thác dữ liệu trong một hệ thống website quản lý giáo dục thực tế.
+### 2.2.1. Các yêu cầu chức năng
+Hệ thống được xây dựng với các nhóm chức năng chính sau:
+Quản lý tài khoản và thông tin cá nhân:
+Cho phép người dùng đăng nhập và đăng xuất tài khoản.
+Cho phép người dùng xem và cập nhật thông tin cá nhân theo quyền được cấp.
+Hỗ trợ quản lý hồ sơ học viên và giáo viên, bao gồm các thông tin cần thiết phục vụ hoạt động đào tạo của trung tâm.
+Phân quyền sử dụng hệ thống cho quản trị viên, nhân viên quản lý và giáo viên; học viên có thể được cấp quyền tra cứu thông tin nếu hệ thống triển khai chức năng này.
+Quản lý học viên và giáo viên:
+Hiển thị danh sách học viên và giáo viên trong hệ thống.
+Hỗ trợ tra cứu thông tin chi tiết của từng học viên và giáo viên.
+Cho phép thêm mới, cập nhật và quản lý hồ sơ học viên, bao gồm thông tin cá nhân và thông tin học tập liên quan.
+Cho phép quản lý thông tin giáo viên, chuyên môn và các lớp được phân công giảng dạy.
+Hỗ trợ tìm kiếm và theo dõi thông tin học viên, giáo viên theo các tiêu chí phù hợp.
+Quản lý khóa học và lớp học:
+Hiển thị danh sách các khóa học Toán được tổ chức tại trung tâm.
+Cho phép xem thông tin chi tiết khóa học, bao gồm tên khóa học, nội dung, trình độ phù hợp và các thông tin liên quan.
+Hỗ trợ tạo mới và cập nhật thông tin khóa học.
+Cho phép quản lý lớp học, bao gồm mã lớp, tên lớp, khóa học tương ứng, giáo viên phụ trách và danh sách học viên.
+Hỗ trợ cập nhật thông tin lớp học khi có thay đổi về giáo viên, học viên hoặc kế hoạch tổ chức lớp.
+Hỗ trợ tra cứu mối liên hệ giữa khóa học, lớp học, giáo viên và học viên.
+Quản lý lịch học:
+Hỗ trợ tạo và cập nhật lịch học của từng lớp.
+Cho phép lưu trữ thông tin về ngày học, khung giờ, địa điểm hoặc phòng học và giáo viên phụ trách.
+Hỗ trợ tra cứu lịch học theo lớp, giáo viên hoặc học viên.
+Cho phép kiểm tra và cập nhật lịch học khi có thay đổi trong kế hoạch giảng dạy.
+Hỗ trợ giáo viên theo dõi lịch giảng dạy của các lớp được phân công.
+Quản lý kết quả học tập:
+Hỗ trợ lưu trữ thông tin điểm số và kết quả học tập của học viên theo lớp học hoặc khóa học.
+Cho phép cập nhật kết quả kiểm tra và các thông tin đánh giá quá trình học tập.
+Hỗ trợ tra cứu kết quả học tập theo học viên, lớp học hoặc khóa học.
+Cho phép giáo viên cập nhật kết quả học tập của học viên thuộc các lớp được phân công theo quyền hạn.
+Hỗ trợ tổng hợp thông tin kết quả học tập nhằm phục vụ công tác theo dõi và quản lý đào tạo của trung tâm.
+Quản lý dữ liệu và hoạt động trung tâm:
+Hỗ trợ quản lý thông tin học viên, giáo viên, khóa học, lớp học, lịch học và kết quả học tập.
+Hỗ trợ theo dõi mối quan hệ giữa học viên, giáo viên, lớp học và khóa học.
+Cho phép quản trị viên quản lý tài khoản và phân quyền người dùng.
+Tổ chức dữ liệu trên các hệ quản trị NoSQL theo từng mục đích sử dụng nhằm hỗ trợ việc truy xuất, cập nhật và quản lý dữ liệu.
+Ứng dụng bốn mô hình cơ sở dữ liệu NoSQL:
+MongoDB: Lưu trữ dữ liệu theo mô hình Document, phù hợp với các thông tin như hồ sơ học viên, hồ sơ giáo viên, khóa học và lớp học. Mỗi tài liệu có thể chứa các trường thông tin linh hoạt tùy theo đối tượng quản lý.
+Redis: Lưu trữ dữ liệu theo mô hình Key-Value, có thể sử dụng để quản lý phiên đăng nhập, trạng thái truy cập hoặc bộ nhớ đệm cho các dữ liệu thường xuyên được truy xuất. Việc sử dụng cụ thể phụ thuộc vào chức năng được triển khai trong hệ thống.
+Cassandra: Lưu trữ dữ liệu theo mô hình Wide-Column, phù hợp với các dữ liệu phát sinh theo thời gian hoặc có nhu cầu truy vấn theo học viên, lớp học và thời điểm, chẳng hạn như lịch sử điểm số, kết quả kiểm tra hoặc lịch sử học tập. Cấu trúc bảng cần được thiết kế dựa trên các truy vấn nghiệp vụ thực tế.
+Neo4j: Biểu diễn mối quan hệ giữa học viên, giáo viên, lớp học và khóa học thông qua các nút và quan hệ trong đồ thị.
+Việc phân chia dữ liệu theo bốn mô hình trên nhằm minh họa khả năng kết hợp nhiều loại cơ sở dữ liệu NoSQL trong cùng một hệ thống. Mỗi mô hình được lựa chọn dựa trên đặc điểm dữ liệu và nhu cầu truy xuất của từng nhóm nghiệp vụ, thay vì sử dụng một mô hình duy nhất cho toàn bộ hệ thống.
+### 2.2.2. Các yêu cầu phi chức năng
+Bên cạnh các chức năng nghiệp vụ, hệ thống cần đáp ứng các yêu cầu phi chức năng sau:
+Hiệu năng: Website cần có thời gian phản hồi phù hợp đối với các thao tác phổ biến như tra cứu thông tin học viên, tìm kiếm khóa học, xem danh sách lớp học, truy xuất lịch học và tra cứu kết quả học tập. Việc lựa chọn mô hình dữ liệu cần phù hợp với đặc điểm truy vấn của từng nhóm nghiệp vụ nhằm nâng cao hiệu quả truy xuất và xử lý dữ liệu.
+Bảo mật: Hệ thống cần kiểm soát quyền truy cập theo vai trò người dùng, bảo vệ thông tin tài khoản và hạn chế truy cập trái phép vào các chức năng quản trị. Mật khẩu phải được lưu trữ dưới dạng băm an toàn, không lưu trực tiếp dưới dạng văn bản thuần. Các chức năng xem, thêm, sửa và xóa dữ liệu cần được giới hạn theo quyền hạn của từng nhóm người dùng.
+Tính dễ sử dụng: Giao diện cần được bố trí rõ ràng, dễ thao tác và phù hợp với các nhóm người dùng như quản trị viên, nhân viên quản lý và giáo viên. Các chức năng quản lý học viên, khóa học, lớp học, lịch học và kết quả học tập cần có cách trình bày thống nhất, thông báo rõ ràng khi thao tác thành công hoặc xảy ra lỗi.
+Tính nhất quán và toàn vẹn dữ liệu: Do hệ thống sử dụng nhiều cơ sở dữ liệu, dữ liệu giữa các thành phần cần được xử lý phù hợp với từng nghiệp vụ. Những thông tin quan trọng như hồ sơ học viên, phân công giáo viên, lịch học và kết quả học tập cần được kiểm tra tính hợp lệ trước khi lưu hoặc cập nhật, hạn chế phát sinh dữ liệu sai lệch. Các mối quan hệ giữa học viên, giáo viên, lớp học và khóa học cần được duy trì phù hợp khi dữ liệu thay đổi.
+Khả năng mở rộng: Cấu trúc hệ thống cần tạo điều kiện bổ sung học viên, giáo viên, khóa học, lớp học và các chức năng mới trong tương lai. Việc sử dụng nhiều mô hình NoSQL giúp hệ thống lựa chọn cách lưu trữ phù hợp với đặc điểm của từng nhóm dữ liệu, đồng thời tạo điều kiện mở rộng khi nhu cầu quản lý và khối lượng dữ liệu tăng lên.
+Khả năng bảo trì và quản lý: Mã nguồn cần được tổ chức hợp lý, tách biệt các phần giao diện, xử lý nghiệp vụ và truy cập dữ liệu khi phù hợp. Việc kết nối, cấu hình và quản lý các cơ sở dữ liệu MongoDB, Redis, Cassandra và Neo4j cần được thực hiện rõ ràng nhằm thuận tiện cho quá trình kiểm thử, sửa lỗi và phát triển hệ thống.
+Khả năng sao lưu và phục hồi: Dữ liệu cần được sao lưu theo cơ chế phù hợp với từng hệ quản trị cơ sở dữ liệu. Quy trình phục hồi cần được xem xét và kiểm tra nhằm hạn chế nguy cơ mất dữ liệu khi xảy ra lỗi hệ thống hoặc sự cố vận hành, đồng thời hỗ trợ khôi phục các thông tin quan trọng phục vụ hoạt động quản lý và đào tạo của trung tâm.
+## 2.3. Các công cụ, công nghệ
+Để xây dựng website quản lý trung tâm toán học, nhóm lựa chọn các công nghệ và công cụ phù hợp với yêu cầu phát triển ứng dụng web và đặc điểm lưu trữ dữ liệu của đề tài. Hệ thống sử dụng PHP để xử lý nghiệp vụ phía máy chủ, kết hợp bốn hệ quản trị cơ sở dữ liệu NoSQL gồm MongoDB, Redis, Cassandra và Neo4j. Mỗi hệ quản trị đảm nhiệm một nhóm dữ liệu riêng, giúp minh họa khả năng ứng dụng các mô hình NoSQL trong cùng một hệ thống.
+Việc lựa chọn công nghệ dựa trên các tiêu chí như mức độ phù hợp với yêu cầu chức năng, khả năng tích hợp, tính linh hoạt trong tổ chức dữ liệu, sự thuận tiện trong phát triển và khả năng bảo trì hệ thống.
+### 2.3.1. Công nghệ Backend:
+PHP: Là ngôn ngữ lập trình phía máy chủ được sử dụng để xây dựng các chức năng xử lý nghiệp vụ cho website. PHP tiếp nhận yêu cầu từ người dùng, thực hiện kiểm tra dữ liệu, xử lý logic và phối hợp với các hệ quản trị cơ sở dữ liệu để truy xuất hoặc cập nhật thông tin.
+Các ưu điểm của PHP trong đề tài gồm:
+Hỗ trợ phát triển các chức năng website như đăng nhập, quản lý học viên, quản lý giáo viên, quản lý khóa học và lớp học.
+Có khả năng kết nối với nhiều hệ quản trị cơ sở dữ liệu thông qua các thư viện và trình điều khiển phù hợp.
+Hỗ trợ xử lý dữ liệu biểu mẫu, kiểm tra dữ liệu đầu vào và tạo nội dung trang web động.
+Có hệ sinh thái phong phú, tài liệu tham khảo đa dạng và thuận tiện cho việc phát triển ứng dụng web.
+Cho phép tổ chức mã nguồn thành các thành phần riêng biệt nhằm hỗ trợ bảo trì và mở rộng hệ thống.
+Trong đề tài, PHP đóng vai trò xử lý các chức năng nghiệp vụ và kết nối với MongoDB, Redis, Cassandra và Neo4j thông qua các thư viện hoặc cơ chế kết nối tương ứng.
+### 2.3.2. Công nghệ Frontend
+HTML5, CSS3 và JavaScript: Đây là các công nghệ nền tảng được sử dụng để xây dựng giao diện và xử lý tương tác phía trình duyệt.
+HTML5: Xây dựng cấu trúc nội dung website, bao gồm khu vực hiển thị thông tin học viên, giáo viên, khóa học, lớp học, lịch học và kết quả học tập.
+CSS3: Định dạng bố cục, màu sắc, kiểu chữ và các thành phần giao diện, giúp website có hình thức thống nhất, trực quan và dễ sử dụng.
+JavaScript: Hỗ trợ xử lý tương tác phía trình duyệt, kiểm tra dữ liệu cơ bản và cập nhật giao diện theo thao tác của người dùng.
+Các công nghệ này phối hợp với PHP để xây dựng giao diện website và hỗ trợ người dùng thực hiện các nghiệp vụ quản lý đào tạo, tra cứu thông tin và cập nhật dữ liệu theo quyền được cấp.
+### 2.3.3. Hệ quản trị cơ sở dữ liệu NoSQL
+Hệ thống sử dụng bốn hệ quản trị cơ sở dữ liệu NoSQL với bốn mô hình dữ liệu khác nhau. Việc phân chia này dựa trên đặc điểm của từng nhóm dữ liệu và mục đích truy xuất trong hệ thống quản lý trung tâm Toán học.
+A. MongoDB - Mô hình Document
+MongoDB là hệ quản trị cơ sở dữ liệu NoSQL lưu trữ dữ liệu dưới dạng tài liệu BSON, có cấu trúc linh hoạt và hỗ trợ tổ chức dữ liệu theo collection.
+Trong đề tài, MongoDB được sử dụng để lưu trữ các nhóm dữ liệu như hồ sơ học viên, hồ sơ giáo viên, khóa học và lớp học. Các ưu điểm của MongoDB gồm:
+Cho phép lưu trữ dữ liệu dưới dạng tài liệu với cấu trúc linh hoạt.
+Hỗ trợ tổ chức dữ liệu thành các collection theo từng nhóm đối tượng nghiệp vụ.
+Thuận tiện khi lưu trữ các thông tin có nhiều thuộc tính hoặc có thể thay đổi theo từng đối tượng.
+Hỗ trợ truy vấn, thêm, sửa và xóa dữ liệu thông qua các thao tác CRUD.
+Phù hợp với các nhóm dữ liệu như hồ sơ học viên, thông tin giáo viên và thông tin khóa học.
+B. Redis - Mô hình Key-Value
+Redis là hệ quản trị lưu trữ dữ liệu theo mô hình khóa - giá trị, hỗ trợ truy xuất dữ liệu nhanh và nhiều kiểu cấu trúc dữ liệu khác nhau.
+Trong đề tài, Redis có thể được sử dụng để lưu trữ thông tin phiên đăng nhập, trạng thái truy cập hoặc bộ nhớ đệm cho các dữ liệu thường xuyên được truy xuất. Các khóa được thiết kế để xác định từng phiên hoặc từng nhóm dữ liệu tương ứng, hỗ trợ việc truy xuất và cập nhật nhanh chóng. Các ưu điểm của Redis gồm:
+Hỗ trợ truy xuất dữ liệu thông qua khóa, phù hợp với các thao tác cần tìm kiếm nhanh theo định danh.
+Hỗ trợ nhiều cấu trúc dữ liệu phục vụ việc lưu trữ và cập nhật thông tin.
+Có thể giảm nhu cầu truy vấn lặp lại đến cơ sở dữ liệu chính đối với dữ liệu được lưu trong bộ nhớ đệm phù hợp.
+Phù hợp với các dữ liệu có vòng đời ngắn hoặc thường xuyên thay đổi, tùy theo cách thiết kế và cấu hình hệ thống.
+C. Cassandra - Mô hình Wide-Column
+Cassandra là hệ quản trị cơ sở dữ liệu NoSQL phân tán, tổ chức dữ liệu theo mô hình wide-column và được thiết kế để hỗ trợ khả năng mở rộng cùng tính sẵn sàng cao.
+Trong đề tài, Cassandra được sử dụng để lưu trữ các nhóm dữ liệu liên quan đến lịch sử học tập, kết quả kiểm tra và điểm số của học viên theo thời gian. Các bảng được thiết kế dựa trên nhu cầu truy vấn cụ thể, chẳng hạn tra cứu kết quả theo học viên, lớp học hoặc thời điểm kiểm tra. Các ưu điểm của Cassandra gồm:
+Hỗ trợ tổ chức dữ liệu theo bảng với cấu trúc phù hợp cho từng nhóm truy vấn.
+Được thiết kế để mở rộng theo chiều ngang khi triển khai trên nhiều nút.
+Hỗ trợ khả năng sẵn sàng cao trong kiến trúc phân tán.
+Phù hợp với các hệ thống cần lưu trữ và truy xuất lượng dữ liệu lớn khi được thiết kế đúng cách.
+Cho phép thiết kế khóa chính và khóa phân vùng nhằm tối ưu các truy vấn thường xuyên sử dụng.
+D. Neo4j - Mô hình Graph
+Neo4j là hệ quản trị cơ sở dữ liệu đồ thị, sử dụng các nút, quan hệ và thuộc tính để biểu diễn dữ liệu cùng mối liên hệ giữa các đối tượng.
+Trong đề tài, Neo4j được sử dụng để biểu diễn mối quan hệ giữa học viên, giáo viên, lớp học và khóa học. Các nút đại diện cho những đối tượng nghiệp vụ, trong khi các quan hệ như DANG_KY, GIANG_DAY và THUOC_KHOA_HOC mô tả sự liên kết giữa chúng. Các ưu điểm của Neo4j gồm:
+Biểu diễn trực quan các mối quan hệ giữa nhiều đối tượng.
+Hỗ trợ truy vấn dữ liệu dựa trên cấu trúc đồ thị và các quan hệ giữa các nút.
+Thuận tiện cho việc khai thác thông tin như học viên đang tham gia lớp nào, giáo viên phụ trách lớp nào hoặc lớp học thuộc khóa học nào.
+Hỗ trợ biểu diễn và truy vấn các mối quan hệ nhiều cấp giữa các đối tượng trong hệ thống.
+Hỗ trợ ngôn ngữ truy vấn Cypher để tạo, cập nhật và khai thác dữ liệu đồ thị.
+Việc kết hợp MongoDB, Redis, Cassandra và Neo4j cho phép hệ thống minh họa cách lựa chọn mô hình lưu trữ theo đặc điểm dữ liệu và nhu cầu truy vấn, thay vì áp dụng một mô hình duy nhất cho mọi nghiệp vụ.
+### 2.3.4. Công cụ phát triển
+A. Visual Studio Code (VS Code)
+Visual Studio Code là trình soạn thảo mã nguồn được sử dụng để phát triển website quản lý trung tâm Toán học. Công cụ hỗ trợ viết và chỉnh sửa các ngôn ngữ như PHP, HTML, CSS và JavaScript, đồng thời cung cấp nhiều tính năng hỗ trợ quá trình lập trình. Các ưu điểm của Visual Studio Code gồm:
+Hỗ trợ tô màu cú pháp và gợi ý mã nguồn, giúp quá trình lập trình thuận tiện hơn.
+Cung cấp chức năng tìm kiếm, thay thế và quản lý các tệp trong dự án.
+Hỗ trợ tích hợp terminal để thực hiện các lệnh cần thiết trong quá trình phát triển.
+Cho phép cài đặt các tiện ích mở rộng nhằm hỗ trợ ngôn ngữ lập trình và công cụ phát triển.
+Hỗ trợ phát hiện lỗi và chỉnh sửa mã nguồn, góp phần nâng cao hiệu quả phát triển và bảo trì hệ thống.
+B. Laragon
+Laragon là môi trường phát triển cục bộ dành cho các ứng dụng web, hỗ trợ thiết lập và quản lý môi trường chạy ứng dụng trên máy tính cá nhân. Trong đề tài, Laragon được sử dụng để hỗ trợ quá trình phát triển và chạy website PHP trong môi trường local. Các ưu điểm của Laragon gồm:
+Hỗ trợ thiết lập môi trường phát triển web trên máy tính cá nhân.
+Giúp khởi động và quản lý các dịch vụ cần thiết cho môi trường chạy ứng dụng.
+Hỗ trợ quá trình kiểm tra và chạy thử website trong giai đoạn phát triển.
+Giúp thuận tiện cho việc chỉnh sửa mã nguồn và kiểm tra kết quả ngay trên môi trường cục bộ.
+C. MongoDB Compass
+MongoDB Compass là công cụ giao diện đồ họa dùng để kết nối, truy vấn và quản lý dữ liệu MongoDB. Công cụ hỗ trợ nhóm kiểm tra dữ liệu được lưu trữ trong các collection của hệ thống. Các chức năng chính gồm:
+Hiển thị cơ sở dữ liệu, collection và các tài liệu được lưu trữ.
+Hỗ trợ xem, thêm, chỉnh sửa và xóa tài liệu.
+Cung cấp giao diện xây dựng và thực hiện truy vấn dữ liệu.
+Hỗ trợ kiểm tra cấu trúc tài liệu và các trường dữ liệu trong quá trình phát triển.
+Giúp kiểm tra dữ liệu của học viên, giáo viên, khóa học và lớp học.
+D. Neo4j Desktop
+Neo4j Desktop là công cụ hỗ trợ quản lý môi trường cơ sở dữ liệu Neo4j trên máy tính cá nhân. Trong đề tài, công cụ được sử dụng để quản lý cơ sở dữ liệu đồ thị và hỗ trợ kiểm tra các nút, quan hệ giữa các đối tượng nghiệp vụ. Các ưu điểm gồm:
+Hỗ trợ tạo và quản lý các môi trường cơ sở dữ liệu Neo4j.
+Cung cấp giao diện thuận tiện để kết nối và làm việc với cơ sở dữ liệu đồ thị.
+Hỗ trợ thực thi câu lệnh Cypher để truy vấn và cập nhật dữ liệu.
+Giúp kiểm tra các nút học viên, giáo viên, lớp học, khóa học và những quan hệ như DANG_KY, GIANG_DAY, THUOC_KHOA_HOC.
+Hỗ trợ quá trình kiểm tra cấu trúc đồ thị và phát hiện lỗi trong quá trình phát triển.
+E. TablePlus
+TablePlus là công cụ hỗ trợ kết nối và quản lý cơ sở dữ liệu thông qua giao diện đồ họa. Trong đề tài, nếu môi trường và phiên bản sử dụng hỗ trợ kết nối Cassandra, nhóm có thể sử dụng TablePlus để kiểm tra cấu trúc bảng và dữ liệu phục vụ nghiệp vụ quản lý kết quả học tập. Các ưu điểm gồm:
+Hỗ trợ quản lý kết nối đến các hệ quản trị cơ sở dữ liệu tương thích.
+Cung cấp giao diện để xem và kiểm tra dữ liệu.
+Hỗ trợ thực hiện câu lệnh truy vấn khi kết nối với hệ quản trị tương ứng.
+Giúp kiểm tra cấu trúc bảng và dữ liệu trong quá trình phát triển.
+Hỗ trợ quá trình phát hiện lỗi liên quan đến truy vấn và dữ liệu.
+F. Docker
+Docker là nền tảng hỗ trợ đóng gói và chạy ứng dụng trong các container độc lập. Trong đề tài, nếu được sử dụng để chạy Redis hoặc các dịch vụ cơ sở dữ liệu, Docker giúp thuận tiện cho việc khởi tạo, vận hành và quản lý môi trường phát triển. Các ưu điểm của Docker gồm:
+Hỗ trợ chạy dịch vụ trong môi trường container riêng biệt.
+Giúp quản lý quá trình khởi động, dừng và kiểm tra trạng thái dịch vụ.
+Hỗ trợ chuẩn hóa môi trường chạy dịch vụ theo cấu hình container.
+Giảm sự phụ thuộc trực tiếp vào việc cài đặt dịch vụ theo cách truyền thống trên máy tính phát triển.
+Tạo điều kiện thuận lợi cho việc thiết lập và kiểm tra môi trường lưu trữ dữ liệu.
+G. Visual Paradigm
+Visual Paradigm là công cụ hỗ trợ mô hình hóa và thiết kế hệ thống phần mềm. Trong đề tài, công cụ được sử dụng để hỗ trợ xây dựng các sơ đồ phân tích và thiết kế, giúp mô tả cấu trúc và chức năng của website trước hoặc trong quá trình triển khai. Các chức năng hỗ trợ gồm:
+Xây dựng sơ đồ Use Case để mô tả tác nhân và các chức năng của hệ thống.
+Hỗ trợ mô hình hóa quy trình và hoạt động nghiệp vụ thông qua các loại sơ đồ phù hợp.
+Giúp thể hiện mối quan hệ giữa người dùng và các chức năng như quản lý học viên, giáo viên, khóa học, lớp học và kết quả học tập.
+Hỗ trợ trình bày thiết kế hệ thống một cách trực quan, góp phần nâng cao tính rõ ràng của tài liệu phân tích và thiết kế.
+H. Git và GitHub
+Git là hệ thống quản lý phiên bản mã nguồn; GitHub là nền tảng lưu trữ và cộng tác trên các dự án phần mềm. Các công cụ này hỗ trợ nhóm trong quá trình phát triển website thông qua những chức năng sau:
+Theo dõi các thay đổi trong mã nguồn.
+Hỗ trợ các thành viên làm việc nhóm và phối hợp phát triển.
+Quản lý các nhánh phát triển song song.
+Lưu trữ mã nguồn trực tuyến và hỗ trợ quản lý phiên bản dự án.
+I. Figma
+Figma là công cụ hỗ trợ thiết kế giao diện người dùng và trải nghiệm người dùng (UI/UX). Trong đề tài, công cụ có thể được sử dụng để thiết kế giao diện website quản lý trung tâm Toán học trước khi triển khai thực tế, giúp nhóm định hình bố cục và cách tổ chức các chức năng.
+J. Canva / Photoshop
+Canva và Adobe Photoshop là các công cụ hỗ trợ thiết kế và chỉnh sửa hình ảnh. Trong đề tài, các công cụ này có thể được sử dụng để thiết kế banner, biểu tượng, hình minh họa khóa học hoặc các thành phần đồ họa trên website, góp phần tạo giao diện trực quan và thống nhất.
+## 2.4. Kiến trúc hệ thống
+Hệ thống website quản lý trung tâm Toán học được xây dựng theo mô hình Client - Web Server - Database Server, gồm ba thành phần chính:
+Client: Người dùng truy cập website thông qua trình duyệt để thực hiện các chức năng như đăng nhập, tra cứu thông tin học viên, giáo viên, khóa học, lớp học, xem lịch học và theo dõi kết quả học tập theo quyền được cấp. Công nghệ sử dụng gồm HTML5, CSS3 và JavaScript.
+Web Server: Sử dụng PHP để tiếp nhận yêu cầu từ người dùng, xử lý logic nghiệp vụ, kiểm tra dữ liệu và kết nối với các cơ sở dữ liệu để truy xuất hoặc cập nhật thông tin. Laragon hỗ trợ chạy website trong môi trường phát triển cục bộ.
+Database Server: Hệ thống sử dụng bốn cơ sở dữ liệu NoSQL:
+MongoDB: Lưu trữ thông tin học viên, giáo viên, khóa học và lớp học theo mô hình Document.
+Redis: Lưu trữ dữ liệu theo mô hình Key-Value, có thể phục vụ quản lý phiên đăng nhập hoặc bộ nhớ đệm cho các dữ liệu thường xuyên được truy xuất, tùy theo chức năng triển khai thực tế.
+Cassandra: Lưu trữ dữ liệu lịch sử học tập, kết quả kiểm tra và điểm số của học viên theo mô hình Wide-Column.
+Neo4j: Lưu trữ và biểu diễn các mối quan hệ giữa học viên, giáo viên, lớp học và khóa học theo mô hình Graph.
+Luồng xử lý: Người dùng gửi yêu cầu từ trình duyệt đến Web Server. PHP tiếp nhận và xử lý yêu cầu, kết nối với cơ sở dữ liệu phù hợp để truy xuất hoặc cập nhật dữ liệu. Sau khi nhận được kết quả, PHP xử lý dữ liệu và trả phản hồi về giao diện người dùng để hiển thị thông tin tương ứng.
+Hình  4: Sơ đồ kiến trúc hệ thống
+# CHƯƠNG 3: PHÂN TÍCH HỆ THỐNG
+## 3.1. Cơ cấu tổ chức
+Để hoạt động quản lý và đào tạo tại trung tâm Toán học diễn ra hiệu quả, cần có sự phân chia nhiệm vụ và trách nhiệm rõ ràng giữa các bộ phận. Cơ cấu tổ chức được xây dựng nhằm hỗ trợ việc quản lý học viên, giáo viên, khóa học, lớp học, lịch học và kết quả học tập thông qua website, góp phần nâng cao hiệu quả quản lý và chất lượng đào tạo của trung tâm.
+A. Ban quản lý trung tâm: Là bộ phận chịu trách nhiệm điều hành và giám sát các hoạt động chung của trung tâm. Các nhiệm vụ bao gồm:
+Quản lý hoạt động tổ chức và đào tạo của trung tâm.
+Theo dõi tình hình hoạt động và hiệu quả đào tạo.
+Quản lý nhân sự, phân công nhiệm vụ cho giáo viên và nhân viên.
+Kiểm tra tình hình tổ chức lớp học, lịch giảng dạy và kết quả học tập.
+Xây dựng kế hoạch đào tạo và định hướng phát triển các khóa học Toán.
+B. Bộ phận quản lý học viên: Chịu trách nhiệm quản lý hồ sơ và thông tin học viên trong quá trình tham gia học tập tại trung tâm. Các công việc bao gồm:
+Tiếp nhận và cập nhật thông tin học viên.
+Quản lý hồ sơ cá nhân và thông tin học tập của học viên.
+Hỗ trợ sắp xếp học viên vào các lớp học phù hợp.
+Theo dõi tình trạng tham gia học tập và quá trình học của học viên.
+Hỗ trợ tra cứu thông tin học viên và giải đáp các vấn đề liên quan đến hồ sơ học tập.
+C. Bộ phận quản lý khóa học và lớp học: Chịu trách nhiệm tổ chức, quản lý thông tin khóa học và các lớp học được mở tại trung tâm. Các nhiệm vụ bao gồm:
+Xây dựng và cập nhật thông tin các khóa học Toán.
+Quản lý danh sách lớp học, sĩ số và thông tin học viên trong từng lớp.
+Phân công giáo viên phụ trách các lớp học.
+Theo dõi tình trạng hoạt động của các lớp học.
+Cập nhật thông tin khóa học và lớp học khi có thay đổi.
+D. Bộ phận giáo viên: Chịu trách nhiệm trực tiếp giảng dạy và theo dõi quá trình học tập của học viên. Các công việc bao gồm:
+Thực hiện giảng dạy theo nội dung và kế hoạch của khóa học.
+Theo dõi danh sách học viên thuộc các lớp được phân công.
+Cập nhật kết quả kiểm tra và điểm số của học viên.
+Theo dõi tình hình học tập và đánh giá mức độ tiếp thu kiến thức của học viên.
+Phối hợp với bộ phận quản lý để điều chỉnh kế hoạch giảng dạy khi cần thiết.
+E. Bộ phận quản lý lịch học: Chịu trách nhiệm tổ chức và theo dõi lịch học của các lớp trong trung tâm. Các nhiệm vụ bao gồm:
+Sắp xếp lịch học theo khóa học, lớp học và giáo viên phụ trách.
+Cập nhật ngày học, khung giờ và phòng học.
+Kiểm tra lịch giảng dạy để hạn chế trùng lặp về thời gian hoặc phòng học.
+Thông báo và cập nhật những thay đổi liên quan đến lịch học.
+Hỗ trợ giáo viên và học viên tra cứu lịch học theo thông tin được phân quyền.
+Bộ phận hỗ trợ và quản trị hệ thống: Chịu trách nhiệm hỗ trợ người dùng và quản lý hoạt động của website. Các công việc bao gồm:
+Hỗ trợ người dùng trong quá trình đăng nhập và sử dụng hệ thống.
+Quản lý tài khoản người dùng và phân quyền truy cập.
+Kiểm tra, cập nhật và hỗ trợ xử lý các vấn đề phát sinh trong quá trình sử dụng website.
+Phối hợp kiểm tra dữ liệu học viên, giáo viên, khóa học, lớp học và kết quả học tập.
+Hỗ trợ quản lý và kiểm tra hoạt động lưu trữ dữ liệu trên các hệ quản trị NoSQL được sử dụng trong hệ thống.
+G. Học viên: Là đối tượng trực tiếp tham gia các khóa học và sử dụng những chức năng được cung cấp trên website. Các hoạt động bao gồm:
+Đăng nhập tài khoản và cập nhật thông tin cá nhân theo quyền được cấp.
+Tra cứu thông tin khóa học và lớp học.
+Xem lịch học và thông tin giáo viên phụ trách.
+Theo dõi kết quả kiểm tra và tình hình học tập.
+Tra cứu các thông tin liên quan đến quá trình học tập tại trung tâm.
+Phản hồi hoặc liên hệ với trung tâm khi cần hỗ trợ.
+## 3.2. Quy trình nghiệp vụ
+Để đăng ký các khóa học toán ngắn hạn tại trung tâm Toán Smart Kid, phụ huynh học sinh có thể liên hệ trực tiếp tại trung tâm hoặc gián tiếp thông qua thiết bị di động. Khi tiếp nhận yêu cầu, nhân viên tư vấn sẽ tiến hành thu thập các thông tin cần thiết về học viên như họ tên, độ tuổi, lớp đang học tại trường, cũng như nhu cầu và mục tiêu học tập của phụ huynh đối với khóa học.  Dựa trên thông tin đã thu thập, nhân viên tư vấn tiến hành kiểm tra danh sách các lớp trong khóa học để xác định có thể đáp ứng được hay không, bao gồm số lượng học viên và lịch học của từng lớp. Nếu không có lớp học phù hợp hoặc các lớp đã đủ số lượng học viên, nhân viên tư vấn sẽ đề xuất các khóa học hoặc lớp học khác tương đương để phụ huynh cân nhắc thay đổi hoặc có thể từ chối tiếp nhận nếu không thể đáp ứng. Ngược lại, nếu vẫn còn lớp phù hợp nhân viên tư vấn sẽ cung cấp thông tin về lịch học, ca học, thời gian bắt đầu, học phí và các chính sách liên quan như bảo lưu, hoàn học phí. Khi phụ huynh đồng ý, nhân viên tư vấn sẽ tiến hành lập phiếu đăng ký cho học viên. Phiếu đăng ký sẽ bao gồm các thông tin chi tiết như khóa học, lớp học, lịch học, học phí và thông tin học viên. Sau khi phụ huynh xác nhận thông tin trên phiếu đăng ký, phụ huynh sẽ mang phiếu này đến bộ phận thu ngân để tiến hành thanh toán học phí, nhân viên thu ngân sẽ kiểm tra thông tin trên phiếu đăng ký và thực hiện thu học phí theo hình thức mà phụ huynh lựa chọn, bao gồm tiền mặt, chuyển khoản hoặc quẹt thẻ. Đối với hình thức quẹt thẻ, thu ngân sẽ cung cấp thiết bị đọc thẻ để phụ huynh thực hiện thanh toán. Sau khi thanh toán thành công, hệ thống sẽ cập nhật trạng thái đăng ký của học viên sang “đã thanh toán” và thu ngân sẽ in phiếu thu hoặc hóa đơn giao lại cho phụ huynh. Sau khi hoàn tất thanh toán, thông tin học viên sẽ được hệ thống tự động ghi nhận và học viên sẽ được thêm vào lớp học đã đăng ký. Đồng thời, toàn bộ hồ sơ của học viên sẽ được lưu trữ tại trung tâm.
+Trong quá trình học, giáo viên chủ nhiệm sẽ điểm danh cho từng buổi học để ghi  tình trạng vắng học của học viên. Đồng thời, giáo viên cũng sẽ theo dõi tiến độ học tập cũng như thái độ học của học viên và được ghi lại trong phiếu quá trình của từng học viên. Định kỳ hàng tuần hoặc theo từng giai đoạn, trung tâm sẽ tổ chức các bài kiểm tra nhằm đánh giá năng lực học tập của học viên. Kết quả các bài kiểm tra sẽ được lưu trữ trong hệ thống và được tổng hợp để gửi cho phụ huynh vào cuối khóa học. Trong trường hợp phụ huynh có nhu cầu theo dõi kết quả học tập sớm, có thể liên hệ trực tiếp với giáo viên chủ nhiệm để được cung cấp thông tin về bản điểm.
+Trong quá trình tham gia khóa học, nếu học viên gặp sự cố không thể tiếp tục học trong một khoảng thời gian, phụ huynh có thể liên hệ với nhân viên tư vấn để thực hiện thủ tục bảo lưu. Nhân viên tư vấn sẽ kiểm tra số buổi học viên đã tham gia và các điều kiện bảo lưu theo quy định của trung tâm. Nếu đủ điều kiện, học viên sẽ được ghi nhận sang trạng thái bảo lưu và lưu lại thời hạn bảo lưu trong hệ thống. Sau khi hết thời gian bảo lưu, nếu phụ huynh không có yêu cầu tiếp tục học, hồ sơ học viên có thể bị hủy theo quy định.
+Trường hợp phụ huynh muốn hủy đăng ký khóa học, phụ huynh sẽ liên hệ với nhân viên tư vấn để thực hiện thủ tục hủy. Nhân viên sẽ căn cứ vào thời điểm hủy và số buổi học viên đã tham gia để xác định mức hoàn học phí. Nếu hủy trước khi khóa học bắt đầu, phụ huynh có thể được hoàn học phí theo chính sách của trung tâm. Nếu hủy sau khi đã tham gia học, số tiền hoàn lại sẽ được tính dựa trên số buổi chưa học và có thể bị trừ một khoản phí theo quy định. Sau khi xác nhận, nhân viên tư vấn sẽ lập phiếu hoàn tiền và phụ huynh mang phiếu này đến thu ngân để nhận lại tiền.
+## 3.3. Mô hình hóa nghiệp vụ
+### 3.3.1. Sơ đồ Use-Case nghiệp vụ
+Hình 4. Sơ đồ use case nghiệp vụ
+### 3.3.2. Mô hình hóa quy trình nghiệp vụ
+#### 3.3.2.1. Mô hình hóa quy trình nghiệp vụ Đăng ký khóa học
+a. Bằng văn bản
+Bảng  1: Đặc tả qui trình đăng ký khóa học
+[TABLE]
+Tên use case | Đăng ký khóa học
+Mô tả | Phụ huynh liên hệ nhân viên tư vấn đăng ký khóa học cho trẻ.
+Dòng sự kiện chính | 1. Phụ huynh liên hệ với nhân viên tư vấn để đăng ký khóa học. / 2. Nhân viên yêu cầu thông tin học viên và thông tin lớp đăng ký. / 3. Nhân viên tiến hành kiểm tra thông tin lớp học và thông tin học viên. / 4. Nhân viên sẽ cung cấp thông tin lớp học được đăng ký. / 5.Tư vấn điều khoản hủy / hoàn trả học phí. / 6. Lập phiếu đăng ký. / 7. Yêu cầu phụ huynh xác nhận lại thông tin. / 8. Yêu cầu phụ huynh thanh toán học phí. / 9. Xác nhận đã đăng ký cho học viên.
+Dòng sự kiện phụ | Nếu lớp học đã đủ sĩ số hoặc lớp không còn hoạt động. Nhân viên sẽ tư vấn một lớp học tương đương. / Nếu thông tin đăng ký chưa hợp lệ. Nhân viên sẽ yêu cầu lại thông tin học viên và tiến hành lập lại phiếu đăng ký.
+[/TABLE]
+b.  Bằng sơ đồ hoạt động
+Hình 5. Sơ đồ hoạt động của UC đăng ký khóa học
+c.  Bằng sơ đồ tương tác
+Sơ đồ tuần tự:
+Hình 6. Sơ đồ tuần tự UC đăng ký khóa học
+Sơ đồ cộng tác:
+Hình 7. Sơ đồ cộng tác UC đăng ký khóa học
+#### 3.3.2.2. Mô hình hóa quy trình nghiệp vụ Thanh toán
+a. Bằng văn bản
+Bảng  2: Đặc tả qui trình thanh toán
+[TABLE]
+Tên use case | Thanh toán
+Tóm tắt | Phụ huynh yêu cầu thực hiện thanh toán với nhân viên thu ngân để hoàn thành học phí hoặc các giao dịch khác tại trung tâm.
+Dòng sự kiện chính | 1. Phụ huynh mang phiếu yêu cầu thanh toán cho thu ngân. / 2. Thu ngân kiểm tra thông tin phiếu thanh toán. / 3. Yêu cầu về hình thức thanh toán của phụ huynh. / 4. Thu ngân kiểm tra thông tin giao dịch và xác nhận đã thanh toán. / 5. Cập nhật thông tin học viên là đã thanh toán. / 6. Thu ngân in hóa đơn giao cho phụ huynh.
+Dòng sự kiện phụ | Nếu thông tin không hợp lệ nhân viên sẽ từ chối thanh toán. / Nếu phụ huynh yêu cầu thực hiện chuyển khoản. Nhân viên sẽ cung cấp một QR tài khoản trung tâm cho phụ huynh.
+[/TABLE]
+b.  Bằng sơ đồ hoạt động
+Hình 2.5. Sơ đồ hoạt động UC thanh toán
+c.  Bằng sơ đồ tương tác
+Sơ đồ tuần tự:
+Hình 2.6. Sơ đồ tuần tự UC thanh toán
+Sơ đồ cộng tác:
+Hình 2.7. Sơ đồ cộng tác UC thanh toán
+3.3.2.3. Mô hình hóa quy trình nghiệp vụ Bảo lưu khóa học
+a. Bằng văn bản
+[TABLE]
+Tên use case | Bảo lưu khóa học
+Tóm tắt | Tạm dừng việc học và giữ lại số buổi học chưa tham gia của học viên.
+Dòng sự kiện chính | 1. Phụ huynh liên hệ với nhân viên tư vấn để yêu cầu bảo lưu. / 2. Nhân viên sẽ xác nhận lý do và kiểm tra quá trình học của học viên. / 3. Nhân viên đối chiếu kết quả quá trình với chính sách bảo lưu của trung tâm. / 4. Tư vấn lại thời hạn bảo lưu của học viên. / 5. Yêu cầu phụ huynh ký xác nhận lại thông tin bảo lưu / 6. Lập phiếu yêu cầu thanh toán phí bảo lưu. / 7. Cập nhật lại trạng thái cho học viên “đã bảo lưu”.
+Dòng sự kiện phụ | 3. Nếu lý do hoặc quá trình không hợp lệ với trung tâm. Nhân viên sẽ từ chối thực hiện bảo lưu.
+[/TABLE]
+b.  Bằng sơ đồ hoạt động
+Hình 2.8. Sơ đồ hoạt động UC bảo lưu khóa học
+c.  Bằng sơ đồ tương tác
+Sơ đồ tuần tự:
+Hình 2.9. Sơ đồ tuần tự UC bảo lưu khóa học
+Sơ đồ cộng tác:
+Hình 2.10. Sơ đồ cộng tác UC bảo lưu khóa học
+#### 3.3.2.4. Mô hình hóa quy trình nghiệp vụ Hủy lớp học
+a. Bằng văn bản
+[TABLE]
+Tên use case | Hủy đăng ký và hoàn tiền
+Tóm tắt | Chấm dứt học tập và nhận lại tiền học phí cho những buổi chưa học.
+Dòng sự kiện chính | Phụ huỳnh liên hệ với nhân viên tư vấn yêu cầu hủy lớp học đăng ký. / Nhân viên tiến hành kiểm tra thông tin đăng ký cũng như số buổi đã học của học viên. / Nhân viên sẽ yêu cầu xác nhận lại thông tin hủy. / 4 .Nhân viên lập phiếu hoàn tiền cho phụ huynh. / 5. Nhân viên cập nhật lại thông tin học viên.
+Dòng sự kiện phụ | Nếu học viên đã tham gia học một vài buổi. Nhân viên sẽ tiến hành tính toán lại học phí hoàn trả.
+[/TABLE]
+b.  Bằng sơ đồ hoạt động
+Hình 2.11. Sơ đồ hoạt động UC hủy lớp học
+c.  Bằng sơ đồ tương tác
+Sơ đồ tuần tự:
+Hình 2.12. Sơ đồ tuần tự UC hủy lớp học
+Sơ đồ cộng tác:
+Hình 2.13. Sơ đồ cộng tác UC hủy lớp học
+#### 3.3.2.5. Mô hình hóa quy trình nghiệp vụ Xem điểm quá trình
+a. Bằng văn bản
+[TABLE]
+Tên use case | Xem điểm quá trình
+Tóm tắt | Phụ huynh muốn biết về điểm quá trình của học có thể yêu cầu giáo viên chủ nhiệm thực hiện xuất bản điểm quá trình
+Dòng sự kiện chính | Phụ huynh liên hệ với giáo viên chủ nhiệm yêu cầu bảng điểm. / Giáo viên sẽ kiểm tra thông tin học viên. / Giáo viên sẽ thực hiện in bảng điểm quá trình. / Gửi bảng điểm lại cho phụ huynh.
+Dòng sự kiện phụ | Nếu lớp chưa có cột điểm quá trình nào. Giáo viên sẽ từ chối yêu cầu. / Nếu thông tin học viên không hợp lệ. Giáo viên sẽ từ chối yêu cầu,.
+[/TABLE]
+b.  Bằng sơ đồ hoạt động
+Hình 2.14. Sơ đồ hoạt động UC xem bảng điểm
+c.  Bằng sơ đồ tương tác
+Sơ đồ tuần tự:
+Hình 2.15. Sơ đồ tuần tự UC xem bảng điểm
+Sơ đồ cộng tác:
+Hình 2.16. Sơ đồ cộng tác UC xem bảng điểm
+# CHƯƠNG 4: MÔ HÌNH HÓA CHỨC NĂNG
+Trước khi bước vào giai đoạn thiết kế chi tiết các chức năng của hệ thống, việc chuẩn hóa toàn bộ yêu cầu là một bước hết sức quan trọng nhằm đảm bảo hệ thống được xây dựng đúng định hướng mục tiêu đã đề ra, đồng thời có tính khả thi cao khi triển khai trong thực tế. Việc chuẩn hóa yêu cầu được thực hiện thông qua hoạt động mô hình hóa. Từ đó, các luồng xử lý, sự tương tác giữa các tác nhân và hệ thống, cũng như các chức năng cốt lõi sẽ được biểu diễn một cách trực quan và rõ ràng.
+### 4.1. Sơ đồ Use Case hệ thống
+Hình 2.17. Sơ đồ use case hệ thống
+### 4.2. Use Case hệ thống
+#### 4.2.1. Use case xem kết quả học tập
+Đặc tả cho Use Case xem kết quả học tập:
+[TABLE]
+Tên Use Case | UC01: Xem kết quả học tập
+Tóm tắt | Phụ huynh/học viên thực hiện xem kết quả học tập trên hệ thống.
+Tác nhân | Phụ huynh/Học viên
+Use case liên quan | Không có
+Dòng sự kiện chính | Phụ huynh/Học viên cần đăng nhập vào hệ thống với tài khoản học viên. / Phụ huynh/Học viên chọn chức năng xem kết quả học tập. / Hệ thống kiểm tra thông tin danh sách kết quả. / Hiển thị bảng điểm chi tiết của học viên.
+Dòng sự kiện phụ | 4. Nếu không có thông tin học viên trong danh sách kết quả. Hệ thống hiển thị thông báo “Chưa có kết quả học tập”
+Điều kiện tiên quyết | Phụ huynh/Học viên đã đăng ký khóa học và được cấp một tài khoản học viên.
+Hậu điều kiện | Phụ huynh/Học có thể xem được kết quả học tập trên hệ thống.
+[/TABLE]
+Activity Diagram:
+Hình 2.18. Sơ đồ hoạt động chức năng xem kết quả học tập
+Sequence Diagram:
+Hình 2.19. Sơ đồ tuần tự chức năng xem kết quả học tập
+Collaboration Diagram:
+Hình 2.20. Sơ đồ cộng tác chức năng xm kết quả học tập
+#### 4.2.2. Use case điểm danh
+Đặc tả cho Use Case điểm danh học viên:
+[TABLE]
+Tên Use Case | UC02: Điểm danh học viên
+Tóm tắt | Giáo viên thực hiện điểm danh để ghi lại quá trình tham gia học tập của học viên tại trung tâm.
+Tác nhân | Giáo viên
+Use case liên quan | Không có
+Dòng sự kiện chính | Giáo viên thực hiện đăng nhập vào tài khoản của giáo viên. / Giáo viên chọn chức năng điểm danh. / Hệ thống kiểm tra thông tin và và hiển thị danh sách lớp tương ứng. / Giáo viên thực hiện chọn lớp học cần điểm danh. / Hệ thống sẽ tính toán lại các buổi học và hiển thị danh sách buổi học. / Giáo viên chọn buổi học tương ứng. / Hệ thống hiển thị danh sách học viên tương ứng. / Giáo viên tiến hành gọi điểm danh và cập lại tình trạng tham gia học của học viên. / Hệ thống sẽ lưu lại thông tin điểm danh.
+Dòng sự kiện phụ | Nếu giáo viên vẫn chưa được phân công dạy. Hệ thống sẽ hiện thị thông báo chưa được phân công dạy học. / 7. Nếu lớp học đó chưa có học viên đăng ký. Hệ thống sẽ thông báo lớp chưa có học viên.
+Điều kiện tiên quyết | Giáo viên được cấp cho một tài khoản giáo viên.
+Hậu điều kiện | Giáo viên có thể thực hiện điểm danh và thông tin về quá trình này được lưu lại trên hệ thống.
+[/TABLE]
+Activity Diagram:
+Hình 2.21. Sơ đồ hoạt động chức năng điểm danh
+Sequence Diagram:
+Hình 2.22. Sơ đồ tuần tự chức năng điểm danh
+Collaboration Diagram:
+Hình 2.23. Sơ đồ cộng tác chức năng điểm danh
+#### 4.2.3. Use case xem thời khóa biểu
+Đặc tả cho Use Case xem thời khóa biểu:
+[TABLE]
+Tên Use Case | UC03: Xem thời khóa biểu
+Tóm tắt | Phụ huynh/học viên và giáo thực hiện xem thời khóa biểu trên hệ thống.
+Tác nhân | Phụ huynh/Học viên, Giáo viên
+Use case liên quan | Không có
+Dòng sự kiện chính | Người dùng thực hiện đăng nhập vào hệ thống với tài khoản được cấp. / Chọn chức năng xem thời khóa biểu. / Hệ thống kiểm tra thông tin tài khoản và lấy thông tin số buổi học của khóa học. / Hệ thống thực hiện tính toán lại thời gian tuần hiện tại. / Hệ thống hiển thị lịch học theo tuần được tính. / Nếu người dùng muốn xem thời khóa biểu của tuần kế tiếp hoặc trước đó thì hệ thống sẽ thực hiện tính toán lại. / Hệ thống hiển thị thời khóa biểu của tuần đó.
+Dòng sự kiện phụ | 3. Nếu người dùng chưa có khóa học nào hệ thống sẽ hiển thị thông báo chưa có lớp học. / 6. Nếu người dùng chỉ xem tuần hiện tại thì kết thúc qui trình xem thời khóa biểu.
+Điều kiện tiên quyết | Phụ huynh/Học viên và Giáo viên đã được xếp lớp học và đã được cấp một tài khoản đăng nhập.
+Hậu điều kiện | Phụ huynh/Học và Giáo viên có thể xem được thời khóa biểu trên hệ thống.
+[/TABLE]
+Activity Diagram:
+Hình 2.24. Sơ đồ hoạt động chức năng xem thời khóa biểu
+Sequence Diagram:
+Hình 2.25. Sơ đồ tuần tự chức năng xem thời khóa biểu
+Collaboration Diagram:
+Hình 2.26. Sơ đồ cộng tác chức năng xem thời khóa biểu
+#### 4.2.4. Use case nhập bảng điểm
+Đặc tả cho Use Case nhập điểm cho học viên:
+[TABLE]
+Tên Use Case | UC04: Nhập bảng điểm cho học viên
+Tóm tắt | Giáo viên thực hiện nhập bảng điểm cho học viên để đánh giá quá trình học tập của học viên.
+Tác nhân | Giáo viên
+Use case liên quan | Không có
+Dòng sự kiện chính | Giáo viên thực hiện với tài khoản được cấp. / Chọn chức năng quản lý bảng điểm của hệ thống. / Hệ thống sẽ tiến hành kiểm tra thông tin tài khoản và hiển thị danh sách lớp học tương ứng của giáo viên. / Giáo viên chọn lớp học cần nhập bảng điểm. / Hệ thống sẽ kiểm tra thông tin lớp và hiển thị danh sách học viên. / Giáo viên có thể chọn tra cứu thông tin học viên theo mã số của học viên. / Hệ thống sẽ tra cứu và hiển thị thông tin điểm số của học viên. / Giáo viên tiến hành nhập điểm và lưu lại kết quả cho học viên đó. / Hệ thống sẽ tự động tính toán và xếp loại theo điểm đã nhập cho học viên.
+Dòng sự kiện phụ | 3. Nếu giáo viên chưa được phân công lớp học. Hệ thống sẽ hiển thị thông báo chưa có lớp học được phân công. / 5. Nếu lớp học đó chưa có học viên đăng ký. Hệ thống sẽ thông báo danh sách học viên rỗng. / 7. Nếu mã số không hợp lệ. Hệ thống sẽ hiển thị thông báo và giáo viên có thể tra cứu lại với mã số khác.
+Điều kiện tiên quyết | Giáo viên được cấp một tài khoản giáo viên và được phân công lớp học.
+Hậu điều kiện | Giáo viên có thể cập nhật kết quả học tập cho học viên.
+[/TABLE]
+Activity Diagram:
+Hình 2.27. Sơ đồ hoạt động chức năng nhập bảng điểm
+Sequence Diagram:
+Hình 2.28. Sơ đồ tuần tự chức năng nhập bảng điểm
+Collaboration Diagram:
+Hình 2.29. Sơ đồ cộng tác chức năng nhập bảng điểm
+#### 4.2.5. Use case đăng ký ghi danh
+Đặc tả cho Use Case đăng ký khóa học:
+[TABLE]
+Tên Use Case | UC05: Đăng ký khóa học
+Tóm tắt | Nhân viên tư vấn thực hiện đăng ký ghi danh khóa học cho học viên.
+Tác nhân | Nhân viên tư vấn
+Use case liên quan | Không có
+Dòng sự kiện chính | Nhân viên đăng nhập với quyền quản lý. / Chọn chức năng đăng ký lớp học. / Hệ thống kiểm tra thông tin học viên đã được đăng ký tài khoản và hiển thị danh sách học viên. / Nhân viên có thể tra cứu học viên theo mã số. / Hệ thống sẽ tiến hành kiểm tra và hiển thị học viên tương ứng. / Nhân viên chọn khóa kỹ năng học viên muốn đăng ký. / Hệ thống kiểm tra và hiển thị danh sách lớp tương ứng với khóa học. / Nhân viên chọn lớp học theo mong muốn của học viên. / Hệ thống hiển thị lại thông tin đăng ký và yêu cầu xác nhận. / Khi nhân viên đã xác nhận hệ thống sẽ thông báo đăng ký thành công.
+Dòng sự kiện phụ | 3. Nếu chưa có thông tin học viên tại trung tâm. Hệ thống sẽ thông báo danh sách rỗng. / 5. Nếu mã số không hợp lệ. Hệ thống sẽ hiển thị thông báo và nhân viên có thể tra cứu lại bằng mã số khác. / 7. Nếu khóa học không có lớp hoặc đủ số lượng học viên. Hệ thống sẽ hiển thị thông báo không còn lớp học.
+Điều kiện tiên quyết | Nhân viên phải có tài khoản quản lý và học viên đã được cấp tài khoản trước đó.
+Hậu điều kiện | Nhân viên có thể thực hiện đăng ký lớp học mới cho học viên.
+[/TABLE]
+Activity Diagram:
+Hình 2.30. Sơ đồ hoạt động chức năng đăng ký khóa học
+Sequence Diagram:
+Hình 2.31. Sơ đồ tuần tự chức năng đăng ký khóa học
+Collaboration Diagram:
+Hình 2.32. Sơ đồ cộng tác chức năng đăng ký khóa học
+#### 4.2.6. Use case thu học phí
+Đặc tả cho Use Case thu học phí:
+[TABLE]
+Tên Use Case | UC06: Thu học phí
+Tóm tắt | Nhân viên thu ngân thực hiện thủ tục thu tiền học phí cho học viên.
+Tác nhân | Nhân viên thu ngân
+Use case liên quan | Thanh toán
+Dòng sự kiện chính | Nhân viên thu ngân đăng nhập với quyền quản lý. / Chọn chức năng thu học phí. / Hệ thống sẽ kiểm tra thông tin và hiển thị danh các học viên đã đăng ký lớp học tại trung tâm. / Nhân viên có thể tra cứu học viên theo mã số. / Hệ thống sẽ kiểm tra và hiển thị học viên tương ứng. / Hệ thống hiển thông tin lớp học mà học viên đã đăng ký cũng như tình trạng công nợ của học viên. / Nhân viên chọn lập hóa đơn thanh toán cho học viên. / Hệ thống tiến hành kiểm tra và hiển thị thông tin thanh toán. / Nhân viên chọn phương thức thanh toán theo yêu cầu của phụ huynh và yêu cầu thực hiện thanh toán. / Chọn xác nhận đã nhận đủ tiền in hóa đơn. / Hệ thống sẽ cập nhật lại trạng thái công nợ.
+Dòng sự kiện phụ | 3. Nếu chưa có học viên đăng ký tài khoản. Hệ thống sẽ hiển thị thông báo danh sách rỗng. / 5. Nếu mã số không hợp lệ. Nhân viên có thể tra cứu lại bằng mã số khác. / 6. Nếu học viên đó chưa đăng ký lớp học. Hệ thống hiển thị chưa đăng ký tham gia lớp học. / 9. Nếu phụ huynh muốn chuyển khoản. Hệ thống sẽ hiện thị QR thanh toán.
+Điều kiện tiên quyết | Nhân viên phải đăng nhập với tài khoản có quyền quản lý và có học viên với trạng thái còn nợ học phí.
+Hậu điều kiện | Nhân viên thanh toán có thể thực hiện thu học phí cho lớp học đã đăng ký.
+[/TABLE]
+Activity Diagram:
+Hình 2.33. Sơ đồ hoạt động chức năng thu học phí
+Sequence Diagram:
+Hình 2.34. Sơ đồ tuần tự chức năng thu học phí
+Collaboration Diagram:
+Hình 2.35. Sơ đồ cộng tác chức năng thu học phí
+#### 4.2.7. Use case cập nhật lớp học
+Đặc tả cho Use Case cập nhật lớp học:
+[TABLE]
+Tên Use Case | UC07: Cập nhật lớp học
+Tóm tắt | Nhân viên quản lý trung tâm muốn thay đổi một số thông tin của lớp học và cần cập nhật lại trên hệ thống.
+Tác nhân | Nhân viên quản lý
+Use case liên quan | Không có
+Dòng sự kiện chính | Nhân viên đăng nhập hệ thống với quyền quản lý. / Chọn chức năng quản lý lớp học. / Kiểm tra thông tin và hiển thị danh sách lớp học. / Nhân viên có thể tra cứu lớp học bằng mã số. Sau đó chọn lớp học. / Hệ thống hiển thị thông tin chi tiết của lớp học. / Nhân viên tiến hành cập nhật những thông tin muốn thay đổi. / Hệ thống kiểm tra thông tin cập nhật có trùng lịch hay không. Sau đó lưu lại thông tin lớp học. / Hệ thống hiển thị thông báo thành công.
+Dòng sự kiện phụ | 3. Nếu trung tâm có có lớp học. Hệ thống sẽ hiển thị danh sách rỗng và thông báo chưa có lớp học. / 7. Nếu lịch học được thay đổi trùng với lớp học khác. Hệ thống sẽ tiến hành thông báo lỗi khi cập nhật và yêu cầu thay đổi lại.
+Điều kiện tiên quyết | Nhân viên quản lý đăng nhập với quyền quản lý và có thay đổi cần cập nhật lớp học.
+Hậu điều kiện | Lớp học được cập nhật lại thông tin đúng với thực tế.
+[/TABLE]
+Activity Diagram:
+Hình 2.36. Sơ đồ hoạt động chức năng cập nhật lớp học
+Sequence Diagram:
+Hình 2.37. Sơ đồ tuần tự chức năng cập nhật lớp học
+Collaboration Diagram:
+Hình 2.38. Sơ đồ cộng tác chức năng cập nhật lớp học
+## 4.2. Mô hình phân cấp chức năng BFD
+Hình 37: Mô hình phân cấp chức năng BFD
+## 4.3. Mô hình dòng dữ liệu DFD
+Sơ đồ DFD mức 0:
+Hình 38: Mô hình dòng dữ liệu DFD - mức 0
+Sơ đồ DFD mức 1:
+Hình 39: Mô hình dòng dữ liệu DFD-mức 1
+## 4.4. Sơ đồ lớp mức phân tích
+Hình 2.39. Sơ đồ lớp mức phân tích
+# CHƯƠNG 5. THIẾT KẾ HỆ THỐNG
+Việc thiết kế hệ thống đóng vai trò quan trọng nhằm chuyển hóa các yêu cầu thành các thành phần kỹ thuật cụ thể, giúp hệ thống có cấu trúc rõ ràng, dễ triển khai và dễ bảo trì.
+### 5.1. Thiết kế lớp
+### 5.1.1. Lớp Học viên
+Thuộc tính:
+Bảng 9:Bảng thuộc tính lớp học viên
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maHV | private | String
+hoTen | private | String
+ngaySinh | private | Date
+sDT | private | String
+email | private | String
+diaChi | private | String
+ngayGiaNhap | private | Date
+trangThai | private | String
+gioiTinh | private | String
+[/TABLE]
+Phương thức:
+capNhatHocVien()
+xoaHocVien()
+timKiemHocVien()
+xemThongTinHocVien()
+Mối quan hệ:
+HocVien - PhieuDangKy (1-n): Một học viên có thể lập nhiều phiếu đăng ký.
+HocVien - CTQuaTrinh (1-n): Một học viên có thể có nhiều bản ghi điểm danh.
+HocVien - KetQua (1-n): Một học viên có thể có nhiều kết quả học tập.
+HocVien - TaiKhoan (1-1): Một học viên liên kết với một tài khoản theo sơ đồ lớp.
+### 5.1.2. Lớp Nhân sự
+Thuộc tính:
+Bảng 10: Bảng thuộc tính lớp nhân sự
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maNS | private | String
+hoTen | private | String
+loaiNS | private | String
+chuyenNganh | private | String
+sDT | private | String
+email | private | String
+trangThai | private | String
+ngaySinh | private | Date
+[/TABLE]
+Phương thức:
+themNhanSu()
+capNhatNhanSu()
+xoaNhanSu()
+timKiemNhanSu()
+xemDanhSachLopPhuTrach()
+Mối quan hệ:
+NhanSu - CTLopHoc: Nhân sự có thể có một hoặc nhiều chi tiết lớp học.
+NhanSu - TaiKhoan: Nhân sự có thể liên kết với tài khoản đăng nhập.
+### 5.1.3. Lớp Kỹ năng
+Thuộc tính:
+Bảng 11: Bảng thuộc tính lớp Kỹ năng
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maKyNang | private | String
+tenKyNang | private | String
+hinhThuc | private | String
+soBuoi | private | Int
+donGia | private | Decimal
+hocPhi | private | Decimal
+maTa | private | String
+trangThai | private | String
+chuyenNganh | private | String
+[/TABLE]
+Phương thức:
+themKyNang()
+capNhatKyNang()
+xoaKyNang()
+timKiemKyNang()
+tinhHocPhi()
+Mối quan hệ:
+KyNang - LopHoc (1-n): Một kỹ năng hoặc chương trình học có thể được tổ chức thành nhiều lớp học.
+### 5.1.4. Lớp Lớp học
+Thuộc tính:
+Bảng 12: Bảng thuộc tính lớp Lớp học
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maLop | private | String
+tenLop | private | String
+maKyNang | private | String
+thu | private | String
+caHoc | private | String
+siSoToiDa | private | Int
+ngayBatDau | private | Date
+ngayKetThuc | private | Date
+trangThai | private | String
+[/TABLE]
+Phương thức:
+themLopHoc()
+capNhatLopHoc()
+xoaLopHoc()
+xemDanhSachHocVien()
+xemLichHoc()
+Mối quan hệ:
+KyNang - LopHoc (1-n): Một kỹ năng có thể có nhiều lớp học; mỗi lớp học thuộc một kỹ năng.
+LopHoc - CTLopHoc (1-n): Một lớp học có thể có nhiều bản ghi phân công nhân sự.
+LopHoc - CTPhongHoc (1-n): Một lớp học có thể có nhiều bản ghi lịch sử dụng phòng học.
+LopHoc - CTPhieuDangKy (1-n): Một lớp học có thể xuất hiện trong nhiều chi tiết phiếu đăng ký.
+LopHoc - KetQua (1-n): Một lớp học có thể có kết quả học tập của nhiều học viên.
+LopHoc - QuaTrinh (1-n): Một lớp học có thể có nhiều đợt điểm danh.
+### 5.1.5. Lớp Chi tiết lớp học
+Thuộc tính:
+Bảng 12: Bảng thuộc tính lớp chi tiết Lớp học
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maLop | private | String
+VaiTro | private | String
+maNS | private | String
+[/TABLE]
+Phương thức:
+themCTLopHoc()
+capNhatCTLopHoc()
+xoaCTLopHoc()
+Mối quan hệ:
+LopHoc - KyNang (n-1): Nhiều lớp có thể thuộc một kỹ năng.
+LopHoc - DangKy: Một lớp có thể xuất hiện trong nhiều chi tiết đăng ký.
+LopHoc - Diem: Một lớp có thể có kết quả học tập của nhiều học viên.
+LopHoc - NhanSu: Một lớp có thể có nhiều nhân sự tham gia phụ trách.
+LopHoc - PhongHoc: Một lớp có thể được bố trí tại phòng học theo lịch.
+### 5.1.6. Lớp Phòng học
+Thuộc tính:
+Bảng 12: Bảng thuộc tính lớp Phòng học
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maPhong | private | String
+tenPhong | private | String
+[/TABLE]
+Phương thức:
+themPhongHoc()
+capNhatPhongHoc()
+xoaPhongHoc()
+Mối quan hệ:
+PhongHoc - CTPhongHoc (1-n): Một phòng học có thể được sử dụng trong nhiều bản ghi lịch học thông qua CTPhongHoc.
+### 5.1.7. Lớp chi tiết Phòng học
+Thuộc tính:
+Bảng 12: Bảng thuộc tính lớp chi tiết Phòng học
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+ngayHoc | private | Date
+maLop | private | String
+maPhong | private | String
+[/TABLE]
+Phương thức:
+themCTPhongHoc()
+capNhatCTPhongHoc()
+xoaCTPhongHoc()
+Mối quan hệ:
+LopHoc - CTPhongHoc (1-n): Một lớp học có thể có nhiều lịch sử dụng phòng học.
+PhongHoc - CTPhongHoc (1-n): Một phòng học có thể được sử dụng trong nhiều lịch học khác nhau.
+5.1.8. Lớp Tài khoản
+Thuộc tính:
+Bảng 13: Bảng thuộc tính lớp Tài khoản
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maDangNhap | private | String
+tenDangNhap | private | String
+matKhau | private | String
+quyen | private | String
+maNguoiDung | private | String
+trangThai | private | String
+tenHienThi | private | String
+[/TABLE]
+Phương thức:
+taoTaiKhoan()
+capNhatTaiKhoan()
+doiMatKhau()
+phanQuyen()
+kiemTraDangNhap()
+Mối quan hệ:
+NhanSu - TaiKhoan (1-1): Một nhân sự liên kết với một tài khoản theo sơ đồ lớp.
+HocVien - TaiKhoan (1-1): Một học viên liên kết với một tài khoản theo sơ đồ lớp.
+### 5.1.9. Lớp Kết quả
+Thuộc tính:
+Bảng 14: Bảng thuộc tính lớp Kết quả
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maHV | private | String
+maLop | private | String
+diem15p1 | private | Double
+diem15p2 | private | Double
+diemGiuaKy | private | Double
+diemCuoiKy | private | Double
+diemTongKet | private | Double
+ghiChu | private | String
+[/TABLE]
+Phương thức:
+themDiem()
+capNhatDiem()
+xemDiemHocVien()
+xemDiemTheoLop()
+tinhDiemTongKet()
+Mối quan hệ:
+LopHoc - KetQua (1-n): Một lớp học có thể có kết quả của nhiều học viên.
+HocVien - KetQua (1-n): Một học viên có thể có kết quả học tập ở nhiều lớp học.
+### 5.1.10. Lớp Quá trình
+Thuộc tính:
+Bảng 15: Bảng thuộc tính lớp Qúa trình
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+ID | private | String
+ghiChu | private | String
+maLopHoc | private | String
+[/TABLE]
+Phương thức:
+ThemPhieuDiemDanh()
+CapNhatPhieu()
+LayThongTinDiemDanh()
+Mối quan hệ:
+LopHoc - QuaTrinh (1-n): Một lớp học có thể có nhiều đợt điểm danh.
+QuaTrinh - CTQuaTrinh (1-n): Một quá trình điểm danh có thể bao gồm nhiều chi tiết điểm danh.
+### 5.1.11. Lớp Chi tiêt quá trình
+Thuộc tính:
+Bảng 16: Bảng thuộc tính lớp chi tiết quá trình
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+ngayDienDanh | private | Date
+coMat | private | String
+lyDo | private | String
+ID | private | String
+maHV | private | String
+[/TABLE]
+Phương thức:
+ghiNhanDiemDanh()
+capNhatDiemDanh()
+xemLichSuDiemDanh()
+Mối quan hệ:
+QuaTrinh - CTQuaTrinh (1-n): Một quá trình điểm danh có thể có nhiều chi tiết điểm danh.
+HocVien - CTQuaTrinh (1-n): Một học viên có thể có nhiều bản ghi điểm danh.
+### 5.1.12. Lớp Phiếu đăng ký
+Thuộc tính:
+Bảng 17: Bảng thuộc tính lớp Phiếu đăng ký
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maDangKy | private | String
+ngayDangKy | private | Date
+tongHocPhi | private | Double
+maHV | private | String
+[/TABLE]
+Phương thức:
+ThemDangKy()
+TinhHocPhi()
+LayThongTinDangKy()
+Mối quan hệ:
+HocVien - PhieuDangKy (1-n): Một học viên có thể lập nhiều phiếu đăng ký.
+PhieuDangKy - CTPhieuDangKy (1-n): Một phiếu đăng ký có thể chứa nhiều chi tiết đăng ký lớp học.
+PhieuDangKy - CTHoaDon (1-n): Phiếu đăng ký có thể liên kết với các chi tiết hóa đơn theo sơ đồ lớp.
+### 5.1.13. Lớp chi tiết Phiếu đăng ký
+Thuộc tính:
+Bảng 17: Bảng thuộc tính lớp chi tiết Phiếu đăng ký
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+hocPhi | private | Double
+trangThai | private | String
+maLop | private | String
+maDangKy | private | String
+[/TABLE]
+Phương thức:
+ThemCTDangKy()
+KiemTraLichTrung()
+TinhHocPhi()
+LayThongTinDangKy()
+Mối quan hệ:
+PhieuDangKy - CTPhieuDangKy (1-n): Một phiếu đăng ký có thể bao gồm nhiều chi tiết đăng ký lớp học.
+LopHoc - CTPhieuDangKy (1-n): Một lớp học có thể xuất hiện trong nhiều chi tiết đăng ký.
+### 5.1.14. Lớp Hóa đơn
+Thuộc tính:
+Bảng 18: Bảng thuộc tính lớp Hóa đơn
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+maHD | private | String
+tongTien | private | Double
+GhiChu | private | String
+[/TABLE]
+Phương thức:
+ThemThanhToan()
+LayThongTinThanhToan()
+InHoaDonThanhToan()
+TaoQR()
+Mối quan hệ:
+HoaDonThanhToan - CTHoaDon (1-n): Một hóa đơn thanh toán có thể bao gồm một hoặc nhiều chi tiết hóa đơn.
+PhieuDangKy - CTHoaDon (1-n): Một phiếu đăng ký có thể được liên kết với một hoặc nhiều chi tiết hóa đơn theo sơ đồ lớp.
+### 5.1.15. Lớp chi tiết Hóa đơn
+Thuộc tính:
+Bảng 18: Bảng thuộc tính lớp chi tiết Hóa đơn
+[TABLE]
+Tên thuộc tính | Phạm vị ảnh hưởng | Kiểu dữ liệu
+donGia | private | Double
+maDangKy | private | String
+maHD | private | String
+[/TABLE]
+Phương thức:
+ThemCTThanhToan()
+LayThongTinThanhToan()
+Mối quan hệ:
+PhieuDangKy - CTHoaDon (1-n): Một phiếu đăng ký có thể liên kết với một hoặc nhiều chi tiết hóa đơn theo sơ đồ lớp.
+HoaDonThanhToan - CTHoaDon (1-n): Một hóa đơn thanh toán có thể bao gồm nhiều chi tiết hóa đơn.
+## 5.2. Thiết kế cơ sở dữ liệu
+Hệ thống quản lý trung tâm Toán học sử dụng mô hình cơ sở dữ liệu đa dạng nhằm đáp ứng các yêu cầu lưu trữ, truy vấn và khai thác dữ liệu khác nhau. Thay vì sử dụng một loại cơ sở dữ liệu duy nhất, hệ thống kết hợp bốn loại cơ sở dữ liệu NoSQL gồm MongoDB, Cassandra, Neo4j và Redis. Mỗi loại đảm nhận một vai trò riêng, phù hợp với đặc điểm của dữ liệu và các nghiệp vụ quản lý trung tâm.
+Việc phân chia dữ liệu được thực hiện dựa trên các tiêu chí như cấu trúc dữ liệu, mối quan hệ giữa các đối tượng, tần suất truy cập và yêu cầu truy vấn. Cụ thể, MongoDB được sử dụng để lưu trữ các tài liệu nghiệp vụ, Cassandra phục vụ lưu trữ dữ liệu điểm danh và kết quả học tập theo hướng truy vấn, Neo4j biểu diễn các mối quan hệ giữa học viên, lớp học, nhân sự và chương trình học, Redis hỗ trợ lưu trữ dữ liệu tạm thời, trạng thái đăng nhập và thông tin được truy cập thường xuyên.
+### 5.2.1. MongoDB - Dữ liệu Document
+MongoDB là cơ sở dữ liệu hướng tài liệu, lưu trữ dữ liệu dưới dạng BSON. Loại cơ sở dữ liệu này phù hợp với các đối tượng nghiệp vụ có nhiều thuộc tính và có thể được mở rộng linh hoạt trong quá trình phát triển hệ thống.
+Trong website quản lý trung tâm Toán học, MongoDB được đề xuất sử dụng để lưu trữ thông tin học viên, nhân sự, kỹ năng, lớp học, phiếu đăng ký và hóa đơn thanh toán.
+[TABLE]
+Collection | Lớp | Nội dung
+hoc_vien | HocVien | Thông tin cá nhân, liên hệ và trạng thái học viên
+nhan_su | NhanSu | Thông tin giáo viên, nhân viên và chuyên ngành
+ky_nang | KyNang | Tên chương trình học, hình thức, số buổi, học phí và mô tả
+lop_hoc | LopHoc | Thông tin lớp, lịch học, sĩ số tối đa và thời gian tổ chức
+phong_hoc | PhongHoc | Mã phòng và tên phòng
+phieu_dang_ky | PhieuDangKy, CTPhieuDangKy | Thông tin đăng ký, học viên và các lớp được đăng ký
+hoa_don | HoaDonThanhToan, CTHoaDon | Thông tin thanh toán, số tiền và các khoản thanh toán liên quan
+[/TABLE]
+### 5.2.2. Cassandra - Dữ liệu Wide - Column
+Cassandra là cơ sở dữ liệu dạng cột rộng, được thiết kế để xử lý lượng dữ liệu lớn và hỗ trợ ghi dữ liệu với khả năng mở rộng cao. Khi thiết kế bảng trong Cassandra, cần xác định các truy vấn nghiệp vụ chính để lựa chọn partition key và clustering columns phù hợp.
+Trong hệ thống, Cassandra được đề xuất sử dụng để lưu trữ dữ liệu điểm danh và kết quả học tập. Đây là những dữ liệu phát sinh theo từng buổi học, từng học viên và từng lớp, có thể tăng dần theo thời gian.
+[TABLE]
+Bảng Cassandra | Lớp | Nội dung
+diem_danh_theo_lop | QuaTrinh, CTQuaTrinh | Theo dõi tình trạng có mặt, ngày điểm danh và lý do vắng mặt của học viên trong lớp
+ket_qua_theo_hoc_vien | KetQua | Truy xuất điểm thành phần và điểm tổng kết của học viên
+ket_qua_theo_lop | KetQua | Hỗ trợ truy xuất kết quả học tập của các học viên trong một lớp
+[/TABLE]
+### 5.2.3. Neo4j - Dữ liệu Graph
+Neo4j là cơ sở dữ liệu đồ thị, biểu diễn dữ liệu bằng các nút (Node), mối quan hệ (Relationship) và thuộc tính (Property). Cách biểu diễn này phù hợp với hệ thống có nhiều mối quan hệ giữa học viên, lớp học, giáo viên và chương trình học.
+Trong website quản lý trung tâm Toán học, Neo4j được đề xuất sử dụng để biểu diễn mối quan hệ giữa các đối tượng, hỗ trợ truy vấn lớp học, giáo viên phụ trách và chương trình học của học viên.
+[TABLE]
+Nhãn nút | Lớp | Thuộc tính
+HocVien | HocVien | maHV, hoTen, trangThai
+NhanSu | NhanSu | maNS, hoTen, chuyenNganh
+KyNang | KyNang | maKyNang, tenKyNang, chuyenNganh
+LopHoc | LopHoc | maLop, tenLop, trangThai
+PhongHoc | PhongHoc | maPhong, tenPhong
+[/TABLE]
+[TABLE]
+Mối quan hệ | Ý nghĩa
+(KyNang)-[:CO_LOP]->(LopHoc) | Một chương trình học được tổ chức thành các lớp học
+(NhanSu)-[:PHU_TRACH {vaiTro}]->(LopHoc) | Nhân sự được phân công phụ trách lớp
+(LopHoc)-[:SU_DUNG]->(PhongHoc) | Lớp học sử dụng phòng học
+(HocVien)-[:DANG_KY]->(LopHoc) | Học viên đăng ký tham gia lớp
+(HocVien)-[:CO_KET_QUA]->(LopHoc) | Học viên có kết quả học tập tại lớp
+[/TABLE]
+### 5.2.4. Redis - Dữ liệu Key-Value
+Redis là hệ thống lưu trữ dữ liệu dạng khóa - giá trị, hỗ trợ truy xuất nhanh và nhiều kiểu dữ liệu như String, Hash, List, Set và Sorted Set. Trong hệ thống, Redis được đề xuất sử dụng cho các dữ liệu tạm thời, trạng thái phiên đăng nhập và thông tin cần truy cập thường xuyên.
+[TABLE]
+Loại dữ liệu | Cấu trúc Redis | Mục đích
+Phiên đăng nhập | String | Lưu mã phiên hoặc thông tin định danh phiên
+Trạng thái đăng nhập | String | Theo dõi trạng thái phiên theo thời hạn
+Thông tin tài khoản thường truy cập | Hash | Lưu một số thông tin cần thiết để truy xuất nhanh
+Dữ liệu tra cứu lớp học phổ biến | String | Lưu dữ liệu đệm để hạn chế truy vấn lặp lại từ cơ sở dữ liệu chính
+[/TABLE]
+## 5.3. Sơ đồ lớp mức thiết kế
+Hình 3.11. Sơ đồ lớp mức thiết kế
+## 3.5. THIẾT KẾ CHỨC NĂNG HỆ THỐNG
+### 3.5.1. Chức năng xem kết quả học tập
+Class Diagram chi tiết:
+Hình 3.12. Sơ đồ lớp chi tiết cho chức năng xem kết quả học tập
+Sequence Diagram:
+Hình 3.13. Sơ đồ tuần tự cho chức năng xem kết quả học tập
+### 3.5.2. Chức năng điểm danh
+Class Diagram chi tiết:
+Hình 3.14. Sơ đồ lớp chi tiết cho chức năng điểm danh
+Sequence Diagram:
+Hình 3.15. Sơ đồ tuần tự cho chức năng điểm danh
+### 3.5.3. Chức năng xem thời khóa biểu
+Class Diagram chi tiết:
+Hình 3.16. Sơ đồ lớp chi tiết cho chức năng xem thời khóa biểu
+Sequence Diagram:
+Hình 3.17. Sơ đồ tuần tự cho chức năng xem thời khóa biểu
+### 3.5.4. Chức năng nhập bảng điểm
+Class Diagram chi tiết:
+Hình 3.18. Sơ đồ lớp chi tiết cho chức năng nhập bảng điểm
+Sequence Diagram:
+Hình 3.19. Sơ đồ tuần tự cho chức năng nhập bảng điểm
+### 3.5.5. Chức năng đăng ký ghi danh
+Class Diagram chi tiết:
+Hình 3.20. Sơ đồ lớp chi tiết cho chức năng đăng ký khóa học
+Sequence Diagram:
+Hình 3.21. Sơ đồ tuần tự cho chức năng đăng ký khóa học
+### 3.5.6. Chức năng thu học phí
+Class Diagram chi tiết:
+Hình 3.22. Sơ đồ lớp chi tiết cho chức năng thu học phí
+Sequence Diagram:
+Hình 3.23. Sơ đồ tuần tự cho chức năng thu học phí
+### 3.5.7. Chức năng cập nhật lớp học
+Class Diagram chi tiết:
+Hình 3.24. Sơ đồ lớp chi tiết cho chức năng cập nhật lớp học
+### Sequence Diagram:
+Hình 3.25. Sơ đồ tuần tự cho chức năng cập nhật lớp học
+## 5.4. Thiết kế giao diện
+# CHƯƠNG 6. CÀI ĐẶT VÀ KIỂM THỬ HỆ THỐNG
+Trong chương này, hệ thống sẽ được tiến hành cài đặt, cấu hình và triển khai trên môi trường thực tế nhằm kiểm chứng các chức năng đã được phân tích ở các chương trước. Trước hết, chương trình sẽ trình bày các yêu cầu về cấu hình cài đặt ứng dụng, bao gồm phần mềm, phần cứng và các nền tảng hỗ trợ cần thiết để hệ thống có thể hoạt động ổn định. Tiếp theo, chương sẽ giới thiệu giao diện của chương trình và mô tả chi tiết các form chức năng theo đúng luồng xử lý nghiệp vụ, giúp minh họa rõ cách người dùng tương tác với hệ thống. Cuối cùng, sẽ thực hiện kiểm thử nhằm đánh giá mức độ hoàn thiện của hệ thống, kiểm tra tính chính xác của các chức năng và đảm bảo rằng chương trình vận hành đúng với mục tiêu đề ra.
+## 6.1. Yêu cầu cấu hình cài đặt ứng dụng
+Để triển khai và vận hành hệ thống website bán quần áo online một cách hiệu quả, cần đảm bảo môi trường phát triển và môi trường triển khai đáp ứng các yêu cầu về phần cứng, phần mềm và cấu hình hệ thống như sau:
+### 6.1.1. Yêu cầu phần cứng
+Máy chủ phát triển (Development Server)
+CPU: Intel Core i5 thế hệ 8 trở lên hoặc AMD Ryzen 5 tương đương
+RAM: Tối thiểu 8GB, khuyến nghị 16GB để chạy đồng thời IntelliJ IDEA, SQL Server và trình duyệt
+Ổ cứng: Tối thiểu 50GB dung lượng trống, khuyến nghị SSD để tăng tốc độ xử lý
+Card màn hình: Tích hợp hoặc rời đời mới hỗ trợ độ phân giải Full HD
+Kết nối mạng: LAN/WiFi ổn định tốc độ tối thiểu 10Mbps
+Máy chủ triển khai (Production Server)
+CPU: Intel Xeon hoặc AMD EPYC, tối thiểu 4 cores
+RAM: Tối thiểu 16GB, khuyến nghị 32GB tùy theo lượng truy cập
+Ổ cứng: Tối thiểu 100GB SSD, cân nhắc RAID để đảm bảo an toàn dữ liệu
+Băng thông: Tối thiểu 100Mbps, không giới hạn data transfer
+Backup: Hệ thống sao lưu tự động hàng ngày
+Máy khách (Client)
+CPU: Dual-core 1.6GHz trở lên
+RAM: Tối thiểu 4GB
+Trình duyệt: Chrome 90+, Firefox 88+, Edge 90+, Safari 14+
+Kết nối Internet: Tối thiểu 2Mbps
+### 6.1.2. Yêu cầu phần mềm
+## 6.2. Kiến trúc ứng dụng
+Hệ thống được xây dựng theo mô hình MVC (Model - View - Controller) trong Spring Boot nhằm tách biệt phần xử lý dữ liệu, giao diện và điều khiển, giúp hệ thống dễ quản lý, bảo trì và mở rộng.
+Model: Đại diện cho dữ liệu và các thực thể như Sản phẩm, Tài khoản, Hóa đơn, Giỏ hàng,…
+View: Xây dựng giao diện người dùng bằng Thymeleaf kết hợp Bootstrap.
+Controller: Tiếp nhận request từ người dùng, xử lý và trả dữ liệu về giao diện.
+Mô hình MVC giúp giảm sự phụ thuộc giữa các thành phần và tăng khả năng tái sử dụng mã nguồn.
+## 6.3. Giới thiệu giao diện chương trình
+## 6.4. Kiểm thử.
+# CHƯƠNG 7: ĐÁNH GIÁ THỰC NGHIỆM
+KẾT LUẬN
+# TÀI LIỆU THAM KHẢO

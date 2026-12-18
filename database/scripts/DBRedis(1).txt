@@ -1,0 +1,62 @@
+//Khởi tạo lần đầu
+docker --version
+
+docker pull redis
+
+docker run -d --name redis-trungtam -p 6379:6379 redis
+
+docker exec -it redis-trungtam redis-cli
+
+PING
+
+//Kiểm tra danh sách container
+docker ps
+//Stoped container
+docker stop redis-trungtam
+//Xóa container
+docker rm redis-trungtam
+
+// Các lần sau sài nhóe!!!!
+docker exec -it redis-trungtam redis-cli
+
+//Xóa dữ liệu cũ
+FLUSHDB
+
+//Kiểm tra dữ liệu
+DBSIZE
+
+//Lưu thông tin lịch sử đăng nhập
+HSET login:history:admin:1 tenDangNhap "admin"
+HSET login:history:admin:1 thoiGian "2025-12-30 16:23:29"
+HSET login:history:admin:1 trangThai "Thành công"
+HSET login:history:admin:1 ghiChu "Đăng nhập bằng mật khẩu"
+
+//Lưu phiên đăng nhập với thời hạn tối đa 3 ngày
+SET session:admin:test "admin" EX 259200
+
+//Lưu trạng thái đăng nhập
+SET session:admin:test:status "Đang đăng nhập" EX 259200
+
+//Lưu thông tin tài khoản truy xuất nhanh
+HSET account:admin:quick tenDangNhap "admin"
+HSET account:admin:quick trangThai "Đang đăng nhập"
+HSET account:admin:quick ghiChu "Thông tin tài khoản dùng cho kiểm thử"
+
+//Lưu bộ nhớ đệm tra cứu lớp học
+SET cache:lopHoc:TA01 "{\"MaLop\":\"TA01\",\"TenLop\":\"Toán Anh 01\",\"Thu\":\"T6 (Thứ Sáu)\",\"CaHoc\":\"Ca 3 (13:30 - 15:30)\",\"TrangThai\":\"Đang tuyển sinh\"}" EX 300
+
+
+
+//Kiểm tra dữ liệu: Toàn bộ key
+SCAN 0 MATCH * COUNT 100
+
+HGETALL login:history:admin:1
+GET session:admin:test
+TTL session:admin:test
+GET session:admin:test:status
+HGETALL account:admin:quick
+GET cache:lopHoc:TA01
+TTL cache:lopHoc:TA01
+
+// Đếm tổng số key
+DBSIZE
